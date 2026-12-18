@@ -114,7 +114,10 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
   .cell .e{display:none}
   .cell .dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-top:2px}
   .cell .dot.fast{background:var(--err)}.cell .dot.rc,.cell .dot.erev,.cell .dot.cm{background:var(--line2x)}.cell .dot.modern{background:var(--info)}
-  .cell .mi{left:3px;top:3px;right:auto;bottom:auto;width:11px;height:11px}
+  /* the civil month name would wrap in a narrow square: the month heading names the civil months */
+  .cell .gm{display:none}
+  /* bottom right: clear of the Hebrew numeral above and of the dot, which is centred */
+  .cell .mi{right:3px;bottom:3px;width:11px;height:11px}
   .top{position:static}
   .wd{font-size:13px}
   .fl button{grid-template-columns:minmax(0,1fr) auto}.fl .d{grid-column:1/-1;grid-row:2}

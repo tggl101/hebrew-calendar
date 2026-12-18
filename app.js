@@ -173,7 +173,7 @@ function drawMonth() {
     const cls = ['cell', w === 6 && 'shab', rd === todayRd && 'today', rd === sel && 'sel'].filter(Boolean).join(' ');
     const label = `${gLong(rd)}, ${hEn(rd)}${evs.length ? ': ' + evs.map(e => e.en).join(', ') : ''}${ph ? ', ' + HC.PHASES[ph.q] : ''}`;
     html += `<button type="button" class="${cls}" data-rd="${rd}" aria-label="${esc(label)}" aria-pressed="${rd === sel}">
-      <span class="top2"><span class="g">${g.d === 1 || rd === first ? GM[g.m - 1].slice(0, 3) + ' ' : ''}${g.d}</span><span class="h" lang="he">${esc(HC.heNum(h.d))}</span></span>
+      <span class="top2"><span class="g">${g.d === 1 || rd === first ? '<span class="gm">' + GM[g.m - 1].slice(0, 3) + ' </span>' : ''}${g.d}</span><span class="h" lang="he">${esc(HC.heNum(h.d))}</span></span>
       ${evs.map(e => `<span class="e ${e.kind}">${esc(e.en)}</span>`).join('')}
       ${top && top !== 'par' ? `<span class="dot ${top}"></span>` : ''}
       ${ph ? moonSvg(...MINI[ph.q], 'mi', HC.PHASES[ph.q]) : ''}</button>`;
