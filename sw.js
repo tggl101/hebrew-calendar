@@ -1,6 +1,6 @@
 // Hebrew Calendar service worker: keeps the calendar available offline.
 // After changing any file, change VERSION so that installed copies update.
-const VERSION = 25;
+const VERSION = 26;
 const CACHE = 'hc-' + VERSION;
 const FILES = ['./', 'index.html', 'help.html', 'about.html', 'shell.js', 'fonts/TaameyD.ttf', 'cal.css', 'cal.js', 'app.js', 'manifest.webmanifest',
   'fonts/FrankRuhlLibre.ttf', 'fonts/STIXTwoText.ttf', 'fonts/STIXTwoText-Italic.ttf', 'fonts/LICENSES.txt',
