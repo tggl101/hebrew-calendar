@@ -1,0 +1,38 @@
+# Hebrew Calendar
+
+The Hebrew date and the phase of the moon for any day, with the festivals and fasts, the weekly
+Torah portion (Israel or the Diaspora), the molad, and candle-lighting and Havdalah times for a
+chosen city. Everything is calculated on the device: it works offline once loaded, and can be
+installed as an app.
+
+**Open it:** https://tggl101.github.io/hebrew-calendar/
+
+## Licences
+
+### The site's own code
+
+The HTML, CSS and JavaScript written for this site (`index.html`, `help.html`, `about.html`,
+`cal.css`, `cal.js`, `app.js`, `shell.js`, `sw.js`) are licensed under the
+**GNU General Public License, version 3** (see [LICENSE](LICENSE)).
+
+### Methods
+
+| Calculation | Source |
+|---|---|
+| The fixed Hebrew calendar (molad and rules of postponement) | The traditional calendar rules, as set out in E. M. Reingold and N. Dershowitz, *Calendrical Calculations* |
+| Phases of the moon | Jean Meeus, *Astronomical Algorithms*, 2nd ed. (1998), chapters 48 and 49 |
+| Sunset and nightfall | The standard sunrise equation |
+
+### Fonts
+
+See [fonts/LICENSES.txt](fonts/LICENSES.txt).
+
+| Font | Licence |
+|---|---|
+| STIX Two Text | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| Frank Ruhl Libre | [SIL Open Font License 1.1](https://openfontlicense.org) |
+| Taamey D (Ben Denckla; derived from Taamey Frank CLM by Yoram Gnat) | GNU GPL v2 with font-embedding exception |
+
+## Thanks
+
+The STIX Fonts Project, the Frank Ruhl Libre Project Authors, Ben Denckla and Yoram Gnat.

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help · Hebrew Calendar</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=6"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6">
+<link rel="stylesheet" href="cal.css?v=6"><script>document.documentElement.classList.add('wait')</script></head>
+<body class="helppage">
+<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=6" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><a class="btn" href="about.html">About</a><button id="inst" type="button" hidden>Install app</button></div></header>
+<p id="instnote" hidden>To install, open the Hebrew Calendar folder and double-click <b>Start Hebrew Calendar.cmd</b>. The calendar then opens in the browser from this computer, and this button installs it.</p>
+<main class="help">
+<h1>Using the Hebrew Calendar</h1>
+<p class="lead">The Hebrew Calendar gives the Hebrew date and the phase of the moon for any day, with the festivals, fasts, weekly Torah portion and candle-lighting times. In this guide, <i>select</i> means a tap on a phone or tablet, or a click with a mouse.</p>
+
+<section class="start" aria-labelledby="start-h">
+<h2 id="start-h">Getting started</h2>
+<ol>
+<li><b>Choose Israel or the Diaspora</b> in the top bar, since the festival days and Torah readings differ between them.</li>
+<li><b>Choose a city</b> under <b>Candle times for</b>, at the foot of the day panel.</li>
+<li><b>Select any day</b> in the month to display its Hebrew date, its moon and its times.</li>
+</ol>
+</section>
+
+<nav class="toc" aria-label="Contents">
+<a href="#nav">Navigation</a>
+<a href="#day">The day panel</a>
+<a href="#month">The month</a>
+<a href="#year">The year’s festivals</a>
+<a href="#place">Israel and the Diaspora</a>
+<a href="#torah">The weekly portion</a>
+<a href="#times">Candle-lighting times</a>
+<a href="#moon">The moon and the molad</a>
+<a href="#install">Installation and offline use</a>
+<a href="#keys">Keyboard</a>
+<a href="#faq">Frequently asked questions</a>
+<a href="#sources">Sources</a>
+</nav>
+
+<section id="nav">
+<h2>Navigation</h2>
+<ul>
+<li><b>Another month</b> is reached with the <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="previous"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> and <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="next"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> buttons, or chosen from the <b>Month</b> and <b>Year</b> menus. Months and years are Hebrew; a leap year has two months of Adar, <b>Adar I</b> and <b>Adar II</b>.</li>
+<li><b>Today</b> returns to the present day; <b>Hebrew Calendar</b>, at the upper left, does the same.</li>
+<li><b>A civil date</b> may be entered under <b>Go to a civil date</b>, which converts it to the Hebrew date.</li>
+<li><b>A link to a day</b> is kept in the address bar (for example <i>#2027-04-22</i>), so that the day can be bookmarked or sent to another person.</li>
+<li><b>Return to the top:</b> after the page has been scrolled down, a round <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="up arrow"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> button appears in the lower right corner.</li>
+<li><b>The previous page</b> is reached with the browser’s back button. The installed application on a computer has no browser toolbar, so a <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="back arrow"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> button appears at the left of the top bar; <kbd>Alt</kbd> + <kbd>←</kbd> has the same effect.</li>
+</ul>
+</section>
+
+<section id="day">
+<h2>The day panel</h2>
+<p>The panel at the top of the page describes the selected day, which is today when the calendar is opened.</p>
+<dl>
+<dt>The date</dt>
+<dd>The Hebrew date in Hebrew, with Hebrew numerals (<span lang="he" dir="rtl">ז׳ בטבת תשפ״ז</span>), the same date in English (7 Tevet 5787), and the civil date.</dd>
+<dt>Festivals and fasts</dt>
+<dd>Each occasion of the day is listed with its English and Hebrew names; on Shabbat the weekly portion is listed as well.</dd>
+<dt>Further details</dt>
+<dd>The Torah portion of the week, the count of the Omer between Pesach and Shavuot, and the number of Chanukah candles to be lit in the evening.</dd>
+<dt>The evening</dt>
+<dd>A Hebrew date begins at sunset on the evening before the civil date. The panel therefore states the Hebrew date that begins on the evening of the selected day.</dd>
+</dl>
+</section>
+
+<section id="month">
+<h2>The month</h2>
+<p>The grid presents one Hebrew month, from Sunday to Shabbat. Each square shows the Hebrew day in Hebrew numerals and the civil day in Arabic numerals, with the name of the civil month on its first day.</p>
+<ul>
+<li><b>Festivals</b> are printed in bold, <b>fasts</b> in red, and Rosh Chodesh, the eve of a festival and the intermediate days in grey. On Shabbat the weekly portion appears in italics.</li>
+<li><b>Candle-lighting and closing times</b> appear in blue once a city has been chosen.</li>
+<li><b>A small moon</b> marks the day of each new moon, first quarter, full moon and last quarter.</li>
+<li>Today is outlined in blue; the selected day is shaded blue.</li>
+<li>On a phone the squares are too narrow for names, so a dot marks each day that has an occasion; selecting the day shows it in full.</li>
+</ul>
+<p>Above the grid appear the civil months that the Hebrew month spans, its length (29 or 30 days), and the time of its molad.</p>
+</section>
+
+<section id="year">
+<h2>The year’s festivals</h2>
+<p>Below the month, every festival and fast of the Hebrew year is listed with its civil dates; a festival of several days occupies one line. Selecting a line opens its first day. The last line states whether the year is a common or a leap year and gives its length in days.</p>
+<p class="tip">The Hebrew year begins at Rosh Hashanah in the autumn. The list for 5787, for example, runs from September 2026 to September 2027.</p>
+</section>
+
+<section id="place">
+<h2>Israel and the Diaspora</h2>
+<p>Outside the Land of Israel, the first and last days of Pesach and Sukkot, and Shavuot, are each kept for two days; in Israel for one. The menu in the top bar chooses which practice the calendar follows. It also determines the weekly portion, since the two sometimes differ for several weeks.</p>
+<p>Choosing a city under <b>Candle times for</b> sets the menu accordingly: an Israeli city selects Israel, and any other city the Diaspora. The menu may still be changed afterwards.</p>
+</section>
+
+<section id="torah">
+<h2>The weekly portion</h2>
+<p>The Torah is read through in the course of a year, one portion (<i>parashah</i>) each Shabbat. In some years certain portions are read together, such as <i>Vayakhel–Pekudei</i>, so that the cycle ends at Simchat Torah. When Shabbat coincides with a festival, the festival reading replaces the weekly portion, and no portion is shown for that day.</p>
+</section>
+
+<section id="times">
+<h2>Candle-lighting times</h2>
+<p>Times are calculated for the city chosen under <b>Candle times for</b>, and stated in that city’s local time.</p>
+<table class="ex">
+<thead><tr><th>Time</th><th>When it is given</th></tr></thead>
+<tbody>
+<tr><td>Candle lighting</td><td>on Friday and on the eve of a festival: 18 minutes before sunset (40 in Jerusalem, 30 in Haifa)</td></tr>
+<tr><td>Candle lighting, after nightfall</td><td>on the second evening of a festival, and on a festival that begins as Shabbat ends</td></tr>
+<tr><td>Shabbat ends (Havdalah)</td><td>on Saturday evening, at nightfall</td></tr>
+<tr><td>Festival ends</td><td>at nightfall on the last day of a festival</td></tr>
+<tr><td>Fast begins, fast ends</td><td>Tisha B’Av begins at sunset; every fast ends at nightfall</td></tr>
+</tbody>
+</table>
+<p>Nightfall is the moment when the sun is 8.5° below the horizon. Candle-lighting times are rounded down to the minute, and closing times rounded up. On a weekday the panel also gives the times of the coming Shabbat, with the day’s sunset and nightfall.</p>
+<p class="tip">Communities differ in their customs, for example lighting 20 or 24 minutes before sunset, or ending Shabbat later. Where a local synagogue publishes its own times, those times apply.</p>
+</section>
+
+<section id="moon">
+<h2>The moon and the molad</h2>
+<dl>
+<dt>The moon</dt>
+<dd>The panel draws the moon as it appears on the selected day, lit on the right while it waxes and on the left while it wanes, as seen from the northern hemisphere. Beside it are the name of the phase, the part illuminated, the age of the moon in days since the new moon, and the time of the next principal phase. For today these refer to the present moment; for another day, to midday. The times are astronomical and accurate to about a minute.</dd>
+<dt>The molad</dt>
+<dd>The molad is the mean conjunction of the moon on which the fixed calendar is built. It is announced in the synagogue on the Shabbat before each new month, and is given in Jerusalem mean time, in hours, minutes and parts (<i>chalakim</i>; one minute has 18 parts). It may differ from the true new moon by several hours.</dd>
+</dl>
+</section>
+
+<section id="install">
+<h2>Installation and offline use</h2>
+<p>On the first visit, the Hebrew Calendar saves its few files to the device (under 2 MB). Thereafter it opens and works without an internet connection, since every date, reading, moon phase and time is calculated on the device.</p>
+<dl>
+<dt>Computer (Chrome or Edge) and Android</dt>
+<dd>Select <b>Install app</b> in the top bar, or <b>Install</b> in the browser menu. The Hebrew Calendar then opens in its own window, from an icon like any other application.</dd>
+<dt>From the folder on a computer</dt>
+<dd>A browser cannot install a page opened directly from a folder. Double-click <b>Start Hebrew Calendar.cmd</b> on Windows, or run <i>sh start-hebrew-calendar.sh</i> on macOS or Linux: the calendar opens in the browser from this computer, and <b>Install app</b> then installs it. To open it each time the computer starts, double-click <b>Open on startup (Windows).cmd</b>, or run <i>sh open-on-startup.sh on</i>; the same command turns this off.</dd>
+<dt>iPhone and iPad</dt>
+<dd>Open the calendar in Safari, select <b>Share</b>, and then <b>Add to Home Screen</b>.</dd>
+<dt>Updates</dt>
+<dd>A new version is downloaded the next time the application is opened with an internet connection, and is used from then on.</dd>
+</dl>
+</section>
+
+<section id="keys">
+<h2>Keyboard</h2>
+<table class="ex">
+<tbody>
+<tr><td><kbd>Tab</kbd></td><td>moves between menus, buttons and the days of the month</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>within the month, the previous or the next day</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>within the month, the same day of the previous or the next week</td></tr>
+<tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>within the month, the previous or the next month</td></tr>
+<tr><td><kbd>T</kbd></td><td>today</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>←</kbd></td><td>returns to the previous page</td></tr>
+</tbody>
+</table>
+<p>A month may be printed with the browser’s Print command; the top bar and the controls are omitted from the printed page.</p>
+</section>
+
+<section id="faq">
+<h2>Frequently asked questions</h2>
+<dl>
+<dt>Is an internet connection required?</dt>
+<dd>Only on the first visit. Nothing is fetched from elsewhere: the calendar, the readings, the moon and the times are all calculated on the device.</dd>
+<dt>Why does the Hebrew date in the panel change in the evening?</dt>
+<dd>It does not change; the panel shows the Hebrew date of the daylight hours, and states which date begins at sunset. A Hebrew day runs from sunset to sunset.</dd>
+<dt>Why does a festival appear one day longer or shorter than expected?</dt>
+<dd>The calendar follows either Israel or the Diaspora; see <a href="#place">Israel and the Diaspora</a>.</dd>
+<dt>Why do the candle-lighting times differ from those of a local synagogue?</dt>
+<dd>Communities follow different customs for the minutes before sunset and for the end of Shabbat; the calendar also calculates for the centre of the city, at sea level. The local times take precedence.</dd>
+<dt>My city is not listed. Which should be chosen?</dt>
+<dd>The nearest city listed in the same time zone. Times change by about one minute for every 15 to 25 kilometres east or west, depending on latitude.</dd>
+<dt>Why does the application still show an earlier version?</dt>
+<dd>Close it and open it again with an internet connection. The new version is downloaded in the background and used from the following visit.</dd>
+<dt>Is any information sent elsewhere?</dt>
+<dd>No. There is no account, no advertising and no tracking. The chosen city and the choice between Israel and the Diaspora are kept only on the device.</dd>
+</dl>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<dl>
+<dt>The calendar</dt>
+<dd>The fixed Hebrew calendar: the molad and the four rules of postponement, with the rules by which certain fasts and the Israeli days of remembrance are moved away from Shabbat.</dd>
+<dt>The moon</dt>
+<dd>Jean Meeus, <i>Astronomical Algorithms</i>, second edition (1998).</dd>
+<dt>Sunset and nightfall</dt>
+<dd>The standard sunrise equation, accurate to about a minute.</dd>
+<dt>Lettering</dt>
+<dd>STIX Two Text for English, and Frank Ruhl Libre and Taamey D for Hebrew, each Hebrew font sized to match STIX Two Text.</dd>
+</dl>
+<p>Further details appear at the foot of the <a href="index.html#credits">calendar page</a>; the version, licence and source code are given on the <a href="about.html">About</a> page.</p>
+</section>
+</main>
+<script src="shell.js?v=6"></script>
+</body></html>
