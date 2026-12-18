@@ -39,26 +39,20 @@ let sel = todayRd, view = HC.rd2h(todayRd);
 const CITIES = [
   ['Jerusalem', 'Israel', 31.778, 35.235, 'Asia/Jerusalem', 40], ['Tel Aviv', 'Israel', 32.085, 34.782, 'Asia/Jerusalem', 18],
   ['Haifa', 'Israel', 32.794, 34.99, 'Asia/Jerusalem', 30], ['Beersheba', 'Israel', 31.252, 34.791, 'Asia/Jerusalem', 18],
-  ['New York', 'North America', 40.713, -74.006, 'America/New_York', 18], ['Washington', 'North America', 38.907, -77.037, 'America/New_York', 18],
-  ['Miami', 'North America', 25.762, -80.192, 'America/New_York', 18], ['Chicago', 'North America', 41.878, -87.63, 'America/Chicago', 18],
-  ['Los Angeles', 'North America', 34.052, -118.244, 'America/Los_Angeles', 18], ['Toronto', 'North America', 43.653, -79.383, 'America/Toronto', 18],
-  ['Montreal', 'North America', 45.502, -73.567, 'America/Toronto', 18], ['Mexico City', 'Latin America', 19.433, -99.133, 'America/Mexico_City', 18],
-  ['Georgetown', 'Latin America', 6.801, -58.155, 'America/Guyana', 18],
+  ['New York', 'North America', 40.713, -74.006, 'America/New_York', 18], ['Los Angeles', 'North America', 34.052, -118.244, 'America/Los_Angeles', 18],
+  ['Chicago', 'North America', 41.878, -87.63, 'America/Chicago', 18], ['Miami', 'North America', 25.762, -80.192, 'America/New_York', 18],
+  ['Toronto', 'North America', 43.653, -79.383, 'America/Toronto', 18], ['Montreal', 'North America', 45.502, -73.567, 'America/Toronto', 18],
+  ['Mexico City', 'Latin America', 19.433, -99.133, 'America/Mexico_City', 18], ['Georgetown', 'Latin America', 6.801, -58.155, 'America/Guyana', 18],
   ['Buenos Aires', 'Latin America', -34.604, -58.382, 'America/Argentina/Buenos_Aires', 18], ['São Paulo', 'Latin America', -23.551, -46.633, 'America/Sao_Paulo', 18],
   ['London', 'Europe', 51.507, -0.128, 'Europe/London', 18], ['Manchester', 'Europe', 53.481, -2.243, 'Europe/London', 18],
-  ['Paris', 'Europe', 48.857, 2.352, 'Europe/Paris', 18], ['Amsterdam', 'Europe', 52.368, 4.904, 'Europe/Amsterdam', 18],
-  ['Antwerp', 'Europe', 51.219, 4.403, 'Europe/Brussels', 18], ['Berlin', 'Europe', 52.52, 13.405, 'Europe/Berlin', 18],
-  ['Zurich', 'Europe', 47.377, 8.542, 'Europe/Zurich', 18], ['Rome', 'Europe', 41.903, 12.496, 'Europe/Rome', 18],
-  ['Vienna', 'Europe', 48.208, 16.374, 'Europe/Vienna', 18], ['Budapest', 'Europe', 47.498, 19.04, 'Europe/Budapest', 18],
-  ['Istanbul', 'Europe', 41.008, 28.978, 'Europe/Istanbul', 18], ['Kyiv', 'Europe', 50.45, 30.523, 'Europe/Kiev', 18],
+  ['Paris', 'Europe', 48.857, 2.352, 'Europe/Paris', 18], ['Antwerp', 'Europe', 51.219, 4.403, 'Europe/Brussels', 18],
+  ['Berlin', 'Europe', 52.52, 13.405, 'Europe/Berlin', 18], ['Rome', 'Europe', 41.903, 12.496, 'Europe/Rome', 18],
+  ['Budapest', 'Europe', 47.498, 19.04, 'Europe/Budapest', 18], ['Moscow', 'Europe', 55.756, 37.617, 'Europe/Moscow', 18],
   ['Dubai', 'Asia', 25.205, 55.271, 'Asia/Dubai', 18], ['Mumbai', 'Asia', 19.076, 72.878, 'Asia/Kolkata', 18],
-  ['Bangkok', 'Asia', 13.756, 100.502, 'Asia/Bangkok', 18], ['Singapore', 'Asia', 1.352, 103.82, 'Asia/Singapore', 18],
-  ['Hong Kong', 'Asia', 22.32, 114.169, 'Asia/Hong_Kong', 18], ['Shanghai', 'Asia', 31.23, 121.474, 'Asia/Shanghai', 18],
-  ['Beijing', 'Asia', 39.904, 116.407, 'Asia/Shanghai', 18], ['Seoul', 'Asia', 37.566, 126.978, 'Asia/Seoul', 18],
+  ['Singapore', 'Asia', 1.352, 103.82, 'Asia/Singapore', 18], ['Hong Kong', 'Asia', 22.32, 114.169, 'Asia/Hong_Kong', 18],
   ['Tokyo', 'Asia', 35.676, 139.65, 'Asia/Tokyo', 18],
-  ['Moscow', 'Europe', 55.756, 37.617, 'Europe/Moscow', 18], ['Johannesburg', 'Africa and Oceania', -26.204, 28.047, 'Africa/Johannesburg', 18],
-  ['Cape Town', 'Africa and Oceania', -33.925, 18.424, 'Africa/Johannesburg', 18], ['Melbourne', 'Africa and Oceania', -37.814, 144.963, 'Australia/Melbourne', 18],
-  ['Sydney', 'Africa and Oceania', -33.869, 151.209, 'Australia/Sydney', 18]
+  ['Johannesburg', 'Africa', -26.204, 28.047, 'Africa/Johannesburg', 18], ['Cape Town', 'Africa', -33.925, 18.424, 'Africa/Johannesburg', 18],
+  ['Melbourne', 'Oceania', -37.814, 144.963, 'Australia/Melbourne', 18], ['Sydney', 'Oceania', -33.869, 151.209, 'Australia/Sydney', 18]
 ].map(([name, region, lat, lon, tz, before]) => ({name, region, lat, lon, tz, before}));
 let city = null;
 try {
