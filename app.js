@@ -271,8 +271,8 @@ addEventListener('keydown', e => {
   const inGrid = !!e.target.closest?.('#grid');
   const step = inGrid && {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7}[e.key];
   if (!inGrid && /^(Page|Arrow)/.test(e.key)) return;
-  if (step) { e.preventDefault(); select(sel + step); document.querySelector('.cell.sel')?.focus({preventScroll: false}); }
-  else if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); shiftMonth(e.key === 'PageUp' ? -1 : 1); }
+  if (step) { e.preventDefault(); select(+(e.target.closest('[data-rd]')?.dataset.rd ?? sel) + step); document.querySelector('.cell.sel')?.focus({preventScroll: false}); }
+  else if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); shiftMonth(e.key === 'PageUp' ? -1 : 1); (document.querySelector('#grid .cell.sel') || document.querySelector('#grid .cell'))?.focus({preventScroll: true}); }
   else if (e.key === 't' || e.key === 'T') select(todayRd);
 });
 addEventListener('hashchange', () => { if (fromHash()) draw(); });

@@ -1,7 +1,7 @@
 {
   "name": "Hebrew Calendar",
   "short_name": "Hebrew Calendar",
-  "description": "The Hebrew date, the moon's phase, festivals, fasts and the weekly Torah portion.",
+  "description": "The Hebrew date, the moon's phase, festivals, fasts, the weekly Torah portion and candle-lighting times.",
   "lang": "en",
   "start_url": "index.html",
   "scope": "./",
