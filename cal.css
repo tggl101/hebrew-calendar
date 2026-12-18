@@ -8,7 +8,7 @@
 @font-face{font-family:"Taamey D matched";src:url(fonts/TaameyD.ttf) format("truetype");size-adjust:106.55%;font-display:swap}
 /* The Parallel Bible's style: white surfaces, hairline borders, soft shadows and 3px corners. Black, white and grey,
    with blue for information and to show the selected day, red for fasts. Text 18px, headings 42px and 30px. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161616);--soft:light-dark(#f5f5f5,#1f1f1f);--line:light-dark(#e2e2e2,#333333);--line2x:light-dark(#c4c4c4,#4a4a4a);--shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.05);--ink:light-dark(#1a1a1a,#e8e8e8);--mute:light-dark(#5c5c5c,#a6a6a6);--info:light-dark(#1d4fb0,#8ab4ff);--show:light-dark(#dbe6fb,#1c2f55);--err:light-dark(#b3261e,#ff8f85);--fill:light-dark(#ebebeb,#2c2c2c);--hov:light-dark(#f2f2f2,#242424);--hf:"Taamey D matched","Frank Ruhl Libre","FrankRuehl",serif;--ef:"STIX Two Text","Frank Ruhl Libre",serif;--moon:#f3f1ea;--dark:#2b2b2b}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161616);--soft:light-dark(#f5f5f5,#1f1f1f);--line:light-dark(#e2e2e2,#333333);--line2x:light-dark(#c4c4c4,#4a4a4a);--shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.05);--ink:light-dark(#1a1a1a,#e8e8e8);--mute:light-dark(#5c5c5c,#a6a6a6);--info:light-dark(#1d4fb0,#8ab4ff);--show:light-dark(#dbe6fb,#1c2f55);--err:light-dark(#b3261e,#ff8f85);--fill:light-dark(#ebebeb,#2c2c2c);--hov:light-dark(#f2f2f2,#242424);--hf:"Taamey D matched","Frank Ruhl Libre","FrankRuehl",serif;--ef:"STIX Two Text","Frank Ruhl Libre",serif;--moon:#f3f1ea;--dark:#2b2b2b;--side:max(16px,4vw,calc(50% - 620px + max(16px,4vw)))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 :focus{outline:none}
@@ -26,7 +26,7 @@ body{-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px max(16px,4vw);background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px var(--side);background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.04)}
 .home{display:inline-flex;align-items:center;gap:12px;min-height:40px;font-weight:600;text-decoration:none;margin-inline-end:auto}
 .home img{width:40px;height:40px;border-radius:3px;box-shadow:0 0 0 1px var(--line);flex:none}
 .top select,.top button,.go input,.go button{font:400 18px/1.2 var(--ef);height:40px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
@@ -36,7 +36,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #inst{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:600}
 html #inst:hover{background:var(--ink);opacity:.85}
 #inst[hidden],#instnote[hidden]{display:none}
-#instnote{margin:0;padding:12px max(16px,4vw);border-bottom:1px solid var(--line);font-size:18px}
+#instnote{margin:0;padding:12px var(--side);border-bottom:1px solid var(--line);font-size:18px}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
 
 main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
@@ -135,7 +135,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 #totop[hidden]{display:none}
 @media print{#totop,#back{display:none}}
 html{scroll-padding-top:72px}
-.help{max-width:900px;line-height:1.6}
+.help{line-height:1.6}
 .help h1{margin:40px 0 8px;font-size:42px;line-height:1.1;font-weight:600}
 .help .lead{color:var(--mute);margin:0 0 24px}
 .help h2{margin:48px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:30px;line-height:1.1;font-weight:600}
