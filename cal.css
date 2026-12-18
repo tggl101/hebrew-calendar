@@ -183,3 +183,4 @@ kbd{font:15px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border:1px solid
 .about a{color:var(--info);text-underline-offset:3px}
 .src a{color:var(--info);text-underline-offset:2px}
 .about .aweb{margin-top:24px}
+.foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);text-align:center}.foot a{color:var(--info);text-underline-offset:2px}
