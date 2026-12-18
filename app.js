@@ -150,7 +150,7 @@ function drawDay() {
 function drawMonth() {
   const {y, m} = view, first = HC.h2rd(y, m, 1), len = HC.monthLen(y, m), last = first + len - 1;
   const a = HC.rd2g(first), b = HC.rd2g(last);
-  $('mtitle').innerHTML = `${esc(HC.monthName(y, m))} ${y}<span lang="he" dir="rtl">${esc(HC.monthName(y, m, true))} ${esc(HC.heYear(y))}</span>`;
+  $('mtitle').innerHTML = `<bdi>${esc(HC.monthName(y, m))} ${y}</bdi> — <span lang="he" dir="rtl">${esc(HC.monthName(y, m, true))} ${esc(HC.heYear(y))}</span>`;
   $('mspan').textContent = (a.m === b.m ? `${GM[a.m - 1]} ${a.y}` : a.y === b.y ? `${GM[a.m - 1]} – ${GM[b.m - 1]} ${b.y}` : `${GM[a.m - 1]} ${a.y} – ${GM[b.m - 1]} ${b.y}`) + ` · ${len} days`;
   const md = HC.molad(y, m), hr = md.h % 12 || 12;
   $('molad').textContent = `Molad: ${gLong(md.rd).replace(/ \d+$/, '')}, ${hr}:${String(md.min).padStart(2, '0')} ${md.h < 12 ? 'a.m.' : 'p.m.'} and ${md.parts} ${md.parts === 1 ? 'part' : 'parts'} (Jerusalem mean time)`;
@@ -180,7 +180,7 @@ function drawYear() {
   const y = view.y, len = HC.newYear(y + 1) - HC.newYear(y);
   const kind = HC.leap(y) ? 'leap year' : 'common year';
   const sort = len % 10 === 3 ? 'deficient' : len % 10 === 5 ? 'complete' : 'regular';
-  $('ytitle').innerHTML = `Festivals and fasts of ${y}<span lang="he" dir="rtl">${esc(HC.heYear(y))}</span>`;
+  $('ytitle').innerHTML = `<bdi>Festivals and fasts of ${y}</bdi> — <span lang="he" dir="rtl">${esc(HC.heYear(y))}</span>`;
   const rows = [];
   for (const [rd, evs] of [...HC.events(y, israel).entries()].sort((p, q) => p[0] - q[0])) {
     for (const e of evs) {
