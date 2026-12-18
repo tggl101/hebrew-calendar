@@ -234,9 +234,12 @@ function shiftMonth(n) {
 
 $('prev').addEventListener('click', () => shiftMonth(-1));
 $('next').addEventListener('click', () => shiftMonth(1));
-// phones: the top bar scrolls away, so the month heading has its own arrows
-$('mprev').addEventListener('click', () => shiftMonth(-1));
-$('mnext').addEventListener('click', () => shiftMonth(1));
+// phones: the month row moves to the bottom of the top bar, and the bar sticks with only that row showing
+{
+  const top = document.querySelector('.top'), row = document.querySelector('.mrow');
+  const stick = () => { top.style.top = getComputedStyle(row).display === 'flex' ? -(row.offsetTop - 8) + 'px' : ''; };
+  new ResizeObserver(stick).observe(top); addEventListener('resize', stick); stick();
+}
 $('today').addEventListener('click', () => select(todayRd));
 $('home').addEventListener('click', e => { e.preventDefault(); select(todayRd); scrollTo({top: 0}); });
 $('mon').addEventListener('change', () => { view = {y: view.y, m: +$('mon').value}; draw(); });
