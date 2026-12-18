@@ -234,6 +234,9 @@ function shiftMonth(n) {
 
 $('prev').addEventListener('click', () => shiftMonth(-1));
 $('next').addEventListener('click', () => shiftMonth(1));
+// phones: the top bar scrolls away, so the month heading has its own arrows
+$('mprev').addEventListener('click', () => shiftMonth(-1));
+$('mnext').addEventListener('click', () => shiftMonth(1));
 $('today').addEventListener('click', () => select(todayRd));
 $('home').addEventListener('click', e => { e.preventDefault(); select(todayRd); scrollTo({top: 0}); });
 $('mon').addEventListener('change', () => { view = {y: view.y, m: +$('mon').value}; draw(); });

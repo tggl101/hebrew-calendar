@@ -68,6 +68,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 .mhead h2{margin:0;font-size:30px;line-height:1.1;font-weight:600}
 .mhead h2 [lang=he]{font-weight:400;margin-left:16px;display:inline-block}
 .mhead p{margin:0;color:var(--mute)}
+.mnav{display:none}
 .molad{margin:0 0 12px;color:var(--mute);font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
 .wd{text-align:center;color:var(--mute);font-size:16px;padding-bottom:2px}
@@ -119,6 +120,9 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
   /* bottom right: clear of the Hebrew numeral above and of the dot, which is centred */
   .cell .mi{right:3px;bottom:3px;width:11px;height:11px}
   .top{position:static}
+  /* the top bar scrolls away on phones: month arrows beside the month heading */
+  .mhead{position:relative;padding-right:96px}
+  .mnav{display:flex;gap:8px;position:absolute;right:0;top:0}
   .wd{font-size:13px}
   .fl button{grid-template-columns:minmax(0,1fr) auto}.fl .d{grid-column:1/-1;grid-row:2}
   .edate{font-size:24px}
