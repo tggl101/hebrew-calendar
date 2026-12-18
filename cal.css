@@ -100,6 +100,9 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 .fl{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
 .fl button{width:100%;display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;align-items:center;gap:12px;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .fl button:hover{border-color:var(--line2x);box-shadow:var(--shadow)}
+/* both entries of a row take the height of the taller one; the year note spans the full width */
+.fl li{display:flex}.fl li>button{flex:1}
+.fl .yinfo{display:block;grid-column:1/-1}.fl .yinfo .nw{white-space:nowrap}
 .fl .d{color:var(--mute);font-variant-numeric:tabular-nums}
 .fl .major .n{font-weight:600}
 .fl .fast .n{color:var(--err)}

@@ -197,7 +197,7 @@ function drawYear() {
     return a.m === b.m ? `${a.d}–${b.d} ${GM[b.m - 1].slice(0, 3)}` : `${a.d} ${GM[a.m - 1].slice(0, 3)} – ${b.d} ${GM[b.m - 1].slice(0, 3)}`;
   };
   $('fl').innerHTML = rows.map(r => `<li class="${r.kind}"><button type="button" data-rd="${r.start}"><span class="d">${esc(range(r))} ${HC.rd2g(r.end).y}</span><span class="n">${esc(r.en)}</span><span lang="he" dir="rtl">${esc(r.he)}</span></button></li>`).join('')
-    + `<li class="yinfo" style="list-style:none;padding:6px 4px 0;color:var(--mute)">${y} is a ${kind} of ${len} days (${sort}), from ${esc(gShort(HC.newYear(y), true))} to ${esc(gShort(HC.newYear(y + 1) - 1, true))}.</li>`;
+    + `<li class="yinfo" style="list-style:none;padding:6px 4px 0;color:var(--mute)">${y} is a ${kind} of ${len} days (${sort}), from <span class="nw">${esc(gShort(HC.newYear(y), true))}</span> to <span class="nw">${esc(gShort(HC.newYear(y + 1) - 1, true))}</span>.</li>`;
 }
 
 function drawBar() {
