@@ -60,7 +60,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 .facts b{font-weight:600}
 .note{margin:14px 0 0;color:var(--mute);font-size:16px}
 .go{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
-.go label{color:var(--mute)}
+.go label{color:var(--mute);cursor:pointer}
 .go input{cursor:text;padding:0 10px}
 
 /* month */
