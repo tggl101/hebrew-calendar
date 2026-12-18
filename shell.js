@@ -6,6 +6,12 @@ const note = document.getElementById('instnote');
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  // a page already served by an earlier version reloads once when the new version takes over (not on the first visit)
+  let had = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (had && !reloaded) { reloaded = true; location.reload(); }
+    had = true;
+  });
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
