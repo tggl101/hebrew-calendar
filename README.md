@@ -3,7 +3,7 @@
 The Hebrew date and the phase of the moon for any day, with the festivals and fasts, the weekly
 Torah portion (Israel or the Diaspora), the molad, and candle-lighting and Havdalah times for a
 chosen city. Everything is calculated on the device: it works offline once loaded, and can be
-installed as an app.
+installed as an application.
 
 **Open it:** https://tggl101.github.io/hebrew-calendar/
 

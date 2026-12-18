@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Help · Hebrew Calendar</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=11"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=11">
-<link rel="stylesheet" href="cal.css?v=11"><script>document.documentElement.classList.add('wait')</script></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=12"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=12">
+<link rel="stylesheet" href="cal.css?v=12"><script>document.documentElement.classList.add('wait')</script></head>
 <body class="helppage">
-<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=11" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><a class="btn" href="about.html">About</a><button id="inst" type="button" hidden>Install app</button></div></header>
+<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=12" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><a class="btn" href="about.html">About</a><button id="inst" type="button" hidden>Install</button></div></header>
 <p id="instnote" hidden>To install, open the Hebrew Calendar folder and double-click <b>Start Hebrew Calendar.cmd</b>. The calendar then opens in the browser from this computer, and this button installs it.</p>
 <main class="help">
 <h1>Using the Hebrew Calendar</h1>
@@ -14,7 +14,7 @@
 <h2 id="start-h">Getting started</h2>
 <ol>
 <li><b>Choose Israel or the Diaspora</b> in the top bar, since the festival days and Torah readings differ between them.</li>
-<li><b>Choose a city</b> under <b>Candle times for</b>, at the foot of the day panel.</li>
+<li><b>Choose a city</b> under <b>Candle-lighting times for</b>, at the foot of the day panel.</li>
 <li><b>Select any day</b> in the month to display its Hebrew date, its moon and its times.</li>
 </ol>
 </section>
@@ -39,7 +39,7 @@
 <ul>
 <li><b>Another month</b> is reached with the <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="previous"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> and <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="next"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> buttons, or chosen from the <b>Month</b> and <b>Year</b> menus. Months and years are Hebrew; a leap year has two months of Adar, <b>Adar I</b> and <b>Adar II</b>.</li>
 <li><b>Today</b> returns to the present day; <b>Hebrew Calendar</b>, at the upper left, does the same.</li>
-<li><b>A civil date</b> may be entered under <b>Go to a civil date</b>, which converts it to the Hebrew date.</li>
+<li><b>A civil date</b> may be entered under <b>Civil date</b>, which converts it to the Hebrew date.</li>
 <li><b>A link to a day</b> is kept in the address bar (for example <i>#2027-04-22</i>), so that the day can be bookmarked or sent to another person.</li>
 <li><b>Return to the top:</b> after the page has been scrolled down, a round <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="up arrow"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> button appears in the lower right corner.</li>
 <li><b>The previous page</b> is reached with the browser’s back button. The installed application on a computer has no browser toolbar, so a <svg class="ico" viewBox="0 0 24 24" role="img" aria-label="back arrow"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> button appears at the left of the top bar; <kbd>Alt</kbd> + <kbd>←</kbd> has the same effect.</li>
@@ -83,7 +83,7 @@
 <section id="place">
 <h2>Israel and the Diaspora</h2>
 <p>Outside the Land of Israel, the first and last days of Pesach and Sukkot, and Shavuot, are each kept for two days; in Israel for one. The menu in the top bar chooses which practice the calendar follows. It also determines the weekly portion, since the two sometimes differ for several weeks.</p>
-<p>Choosing a city under <b>Candle times for</b> sets the menu accordingly: an Israeli city selects Israel, and any other city the Diaspora. The menu may still be changed afterwards.</p>
+<p>Choosing a city under <b>Candle-lighting times for</b> sets the menu accordingly: an Israeli city selects Israel, and any other city the Diaspora. The menu may still be changed afterwards.</p>
 </section>
 
 <section id="torah">
@@ -93,12 +93,12 @@
 
 <section id="times">
 <h2>Candle-lighting times</h2>
-<p>Times are calculated for the city chosen under <b>Candle times for</b>, and stated in that city’s local time.</p>
+<p>Times are calculated for the city chosen under <b>Candle-lighting times for</b>, and stated in that city’s local time.</p>
 <table class="ex">
 <thead><tr><th>Time</th><th>When it is given</th></tr></thead>
 <tbody>
 <tr><td>Candle lighting</td><td>on Friday and on the eve of a festival: 18 minutes before sunset (40 in Jerusalem, 30 in Haifa)</td></tr>
-<tr><td>Candle lighting, after nightfall</td><td>on the second evening of a festival, and on a festival that begins as Shabbat ends</td></tr>
+<tr><td>Candle lighting (after nightfall)</td><td>on the second evening of a festival, and on a festival that begins as Shabbat ends</td></tr>
 <tr><td>Shabbat ends (Havdalah)</td><td>on Saturday evening, at nightfall</td></tr>
 <tr><td>Festival ends</td><td>at nightfall on the last day of a festival</td></tr>
 <tr><td>Fast begins, fast ends</td><td>Tisha B’Av begins at sunset; every fast ends at nightfall</td></tr>
@@ -123,9 +123,9 @@
 <p>On the first visit, the Hebrew Calendar saves its few files to the device (under 2 MB). Thereafter it opens and works without an internet connection, since every date, reading, moon phase and time is calculated on the device.</p>
 <dl>
 <dt>Computer (Chrome or Edge) and Android</dt>
-<dd>Select <b>Install app</b> in the top bar, or <b>Install</b> in the browser menu. The Hebrew Calendar then opens in its own window, from an icon like any other application.</dd>
+<dd>Select the <b>Install</b> button in the top bar, or the <b>Install</b> command in the browser menu. The Hebrew Calendar then opens in its own window, from an icon like any other application.</dd>
 <dt>From the folder on a computer</dt>
-<dd>A browser cannot install a page opened directly from a folder. Double-click <b>Start Hebrew Calendar.cmd</b> on Windows, or run <i>sh start-hebrew-calendar.sh</i> on macOS or Linux: the calendar opens in the browser from this computer, and <b>Install app</b> then installs it. To open it each time the computer starts, double-click <b>Open on startup (Windows).cmd</b>, or run <i>sh open-on-startup.sh on</i>; the same command turns this off.</dd>
+<dd>A browser cannot install a page opened directly from a folder. Double-click <b>Start Hebrew Calendar.cmd</b> on Windows, or run <i>sh start-hebrew-calendar.sh</i> on macOS or Linux: the calendar opens in the browser from this computer, and the <b>Install</b> button then installs it. To open it each time the computer starts, double-click <b>Open on startup (Windows).cmd</b>, or run <i>sh open-on-startup.sh on</i>; the same command turns this off.</dd>
 <dt>iPhone and iPad</dt>
 <dd>Open the calendar in Safari, select <b>Share</b>, and then <b>Add to Home Screen</b>.</dd>
 <dt>Updates</dt>
@@ -183,5 +183,5 @@
 <p>Further details appear at the foot of the <a href="index.html#credits">calendar page</a>; the version, licence and source code are given on the <a href="about.html">About</a> page.</p>
 </section>
 </main>
-<script src="shell.js?v=11"></script>
+<script src="shell.js?v=12"></script>
 </body></html>

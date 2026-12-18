@@ -111,7 +111,7 @@ function events(y, israel) {
   const ch = H(9, 25);
   add(ch - 1, 'Erev Chanukah', 'ערב חנוכה', 'erev');
   for (let i = 0; i < 8; i++) add(ch + i, 'Chanukah, day ' + (i + 1), 'חנוכה, יום ' + heNum(i + 1), 'minor', 'Chanukah');
-  add(H(10, 10), 'Fast of 10 Tevet', 'עשרה בטבת', 'fast');
+  add(H(10, 10), 'Fast of the Tenth of Tevet', 'עשרה בטבת', 'fast');
   add(H(11, 15), 'Tu BiShvat', 'ט״ו בשבט', 'minor');
   const am = leap(y) ? 13 : 12;
   add(dow(H(am, 13)) === 6 ? H(am, 11) : H(am, 13), 'Fast of Esther', 'תענית אסתר', 'fast');
@@ -139,7 +139,7 @@ function events(y, israel) {
   add(H(3, 5), 'Erev Shavuot', 'ערב שבועות', 'erev');
   add(H(3, 6), israel ? 'Shavuot' : 'Shavuot I', israel ? 'שבועות' : 'שבועות א׳', 'major', 'Shavuot');
   if (!israel) add(H(3, 7), 'Shavuot II', 'שבועות ב׳', 'major', 'Shavuot');
-  add(dow(H(4, 17)) === 6 ? H(4, 18) : H(4, 17), 'Fast of 17 Tammuz', 'שבעה עשר בתמוז', 'fast');
+  add(dow(H(4, 17)) === 6 ? H(4, 18) : H(4, 17), 'Fast of the Seventeenth of Tammuz', 'שבעה עשר בתמוז', 'fast');
   add(dow(H(5, 9)) === 6 ? H(5, 10) : H(5, 9), 'Tisha B’Av', 'תשעה באב', 'fast');
   add(H(5, 15), 'Tu B’Av', 'ט״ו באב', 'minor');
   add(H(6, 29), 'Erev Rosh Hashanah', 'ערב ראש השנה', 'erev');

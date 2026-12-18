@@ -84,7 +84,7 @@ function times(rd) {
   const early = set && Math.floor((set - city.before * MIN) / MIN) * MIN, late = night && Math.ceil(night / MIN) * MIN;
   const out = [];
   if (fri || (next && !holy && !sat)) out.push({en: 'Candle lighting', short: 'Candles', ms: early});
-  else if (next) out.push({en: 'Candle lighting, after nightfall', short: 'Candles', ms: late});
+  else if (next) out.push({en: 'Candle lighting (after nightfall)', short: 'Candles', ms: late});
   if ((sat || holy) && !next && !fri) out.push({en: holy && !sat ? 'Festival ends' : 'Shabbat ends (Havdalah)', short: 'Havdalah', ms: late});
   if (HC.eventsOn(rd + 1, israel).some(e => e.en === 'Tisha B’Av')) out.push({en: 'Fast of Tisha B’Av begins', short: 'Fast begins', ms: set && Math.floor(set / MIN) * MIN});
   if (HC.eventsOn(rd, israel).some(e => e.kind === 'fast')) out.push({en: 'Fast ends', short: 'Fast ends', ms: late});
@@ -117,29 +117,29 @@ function drawDay() {
   const par = HC.parsha(rd, israel);
   if (w === 6 && par.p) evs.unshift({en: 'Shabbat ' + par.en, he: 'שבת ' + par.he, kind: 'par'});
   const facts = [];
-  if (w !== 6) facts.push(par.p ? `<li>Torah portion this week: <b>${esc(par.en)}</b> <span lang="he" dir="rtl">${esc(par.he)}</span>, read on ${esc(gShort(par.rd))}</li>`
-    : `<li>The coming Shabbat is a festival, with its own reading in place of the weekly portion.</li>`);
+  if (w !== 6) facts.push(par.p ? `<li>Weekly Torah portion: <b>${esc(par.en)}</b> <span lang="he" dir="rtl">${esc(par.he)}</span>, read on ${esc(gShort(par.rd))}</li>`
+    : `<li>The coming Shabbat is a festival day, on which the festival reading replaces the weekly portion.</li>`);
   const om = HC.omer(rd), omTonight = HC.omer(rd + 1);
-  if (om) facts.push(`<li>Omer: day <b>${om}</b>, counted on the previous evening</li>`);
-  if (omTonight) facts.push(`<li>This evening the Omer is counted: day <b>${omTonight}</b></li>`);
+  if (om) facts.push(`<li>Counting of the Omer: day <b>${om}</b> (counted on the preceding evening)</li>`);
+  if (omTonight) facts.push(`<li>Counting of the Omer this evening: day <b>${omTonight}</b></li>`);
   const ch = HC.eventsOn(rd + 1, israel).find(e => e.base === 'Chanukah');
-  if (ch) facts.push(`<li>Chanukah candles this evening: <b>${esc(ch.en.split(' ').pop())}</b></li>`);
+  if (ch) facts.push(`<li>Chanukah lights this evening: <b>${esc(ch.en.split(' ').pop())}</b></li>`);
   let zm = '';
   if (city) {
     const ts = times(rd), set = HC.sunDown(rd, city.lat, city.lon, 0.833), night = HC.sunDown(rd, city.lat, city.lon, 8.5);
     const rows = ts.map(t => `<li>${esc(t.en)}: <b>${esc(tFmt(t.ms))}</b></li>`);
     if (w < 5) { // Sunday to Thursday: the coming Shabbat
       const f = rd + 5 - w, cf = times(f).find(t => t.short === 'Candles'), hv = times(f + 1).find(t => t.short === 'Havdalah');
-      if (cf || hv) rows.push(`<li>This Shabbat: ${cf ? `candles Friday <b>${esc(tFmt(cf.ms))}</b>` : ''}${cf && hv ? ', ' : ''}${hv ? `ends Saturday <b>${esc(tFmt(hv.ms))}</b>` : ''}</li>`);
+      if (cf || hv) rows.push(`<li>The coming Shabbat: ${cf ? `candle lighting on Friday at <b>${esc(tFmt(cf.ms))}</b>` : ''}${cf && hv ? '; ' : ''}${hv ? `${cf ? 'it ends' : 'ends'} on Saturday at <b>${esc(tFmt(hv.ms))}</b>` : ''}</li>`);
     }
-    rows.push(`<li class="sun">Sunset ${esc(tFmt(set))} · nightfall ${esc(tFmt(night && Math.ceil(night / MIN) * MIN))}</li>`);
+    rows.push(`<li class="sun">Sunset: ${esc(tFmt(set))} · Nightfall: ${esc(tFmt(night && Math.ceil(night / MIN) * MIN))}</li>`);
     zm = `<ul class="facts zm">${rows.join('')}</ul>`;
   }
   const opts = [...new Set(CITIES.map(c => c.region))].map(r => `<optgroup label="${esc(r)}">${CITIES.filter(c => c.region === r)
     .map(c => `<option value="${esc(c.name)}"${c === city ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('');
   $('day').innerHTML = `<div class="moon">${moonSvg(m.frac, m.waxing, '', name)}
     <div><div class="ph">${esc(name)}${esc(when)}</div>
-    <div class="pm">${Math.round(m.frac * 100)}% illuminated · ${m.age.toFixed(1)} days old<br>${esc(HC.PHASES[m.next.q])}: ${esc(gShort(localRd(new Date(m.next.ms))))}, ${esc(timeFmt.format(m.next.ms))}</div></div></div>
+    <div class="pm">${Math.round(m.frac * 100)}% illuminated · age ${m.age.toFixed(1)} days<br>${esc(HC.PHASES[m.next.q])}: ${esc(gShort(localRd(new Date(m.next.ms))))}, ${esc(timeFmt.format(m.next.ms))}</div></div></div>
   <div>
     <p class="hdate" lang="he" dir="rtl">${esc(WDHE[w])}, ${esc(hHe(rd))}</p>
     <h1 class="edate">${esc(hEn(rd))}</h1>
@@ -147,9 +147,9 @@ function drawDay() {
     ${evs.length ? `<ul class="evs">${evs.map(e => `<li class="${e.kind}"><span>${esc(e.en)}</span><span lang="he" dir="rtl">${esc(e.he)}</span></li>`).join('')}</ul>` : ''}
     ${facts.length ? `<ul class="facts">${facts.join('')}</ul>` : ''}
     ${zm}
-    <p class="note">The Hebrew date begins at sunset: from the evening of ${esc(gShort(rd))} it is ${esc(hEn(rd + 1))}.${city ? ` Times are for ${esc(city.name)}, in its local time; candles ${city.before} minutes before sunset.` : ''}</p>
-    <div class="go"><label for="gd">Go to a civil date</label><input type="date" id="gd" value="${iso(rd)}">
-    <label for="city">Candle times for</label><select id="city"><option value="">No location</option>${opts}</select></div>
+    <p class="note">The Hebrew date begins at sunset: from the evening of ${esc(gShort(rd))} it is ${esc(hEn(rd + 1))}.${city ? ` Times are given for ${esc(city.name)}, in local time; candles are lit ${city.before} minutes before sunset.` : ''}</p>
+    <div class="go"><label for="gd">Civil date</label><input type="date" id="gd" value="${iso(rd)}">
+    <label for="city">Candle-lighting times for</label><select id="city"><option value="">No city selected</option>${opts}</select></div>
   </div>`;
 }
 

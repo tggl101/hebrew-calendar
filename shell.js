@@ -1,5 +1,5 @@
 // Shared by every page of the Hebrew Calendar (calendar, Help, About), as app.js is in the Parallel Bible:
-// offline copy, the Install app button, the focus outline, back to top, the back button of the installed app.
+// offline copy, the Install button, the focus outline, back to top, the back button of the installed app.
 {
 const btn = document.getElementById('inst');
 const note = document.getElementById('instnote');
