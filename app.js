@@ -428,11 +428,14 @@ $('place').addEventListener('change', () => {
   draw();
 });
 const toTop = () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-// a day chosen in the grid: bring the day panel back into view when its top has scrolled away (under the top bar)
+// a day chosen in the grid: scroll so that its Hebrew date line (יום שישי, א׳ בטבת…) stands just below the top bar
 $('grid').addEventListener('click', e => {
   const c = e.target.closest('[data-rd]'); if (!c) return;
   select(+c.dataset.rd, true);
-  if ($('day').getBoundingClientRect().top < document.querySelector('.top').getBoundingClientRect().bottom) toTop();
+  const bar = document.querySelector('.top'), cs = getComputedStyle(bar);
+  const cover = cs.position === 'sticky' || cs.position === 'fixed' ? bar.offsetHeight + (parseFloat(cs.top) || 0) : 0;
+  const y = document.querySelector('#day .hdate').getBoundingClientRect().top + scrollY - cover - 16;
+  scrollTo({top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 });
 $('fl').addEventListener('click', e => {
   const c = e.target.closest('[data-rd]'); if (!c) return;

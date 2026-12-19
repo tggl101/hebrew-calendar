@@ -120,6 +120,7 @@ html :is(#xadd,.xlist button):hover{background:var(--ink);color:var(--bg);border
 html :is(#xadd,.xlist button):active{background:light-dark(#000000,#cfcfcf);border-color:transparent;opacity:1;transform:translateY(1px);box-shadow:none}
 .xmsg{margin:0 0 14px;color:var(--err)}
 .evs.xt{margin-top:14px}
+.evs.xt li{border-left:3px solid var(--line2x);padding-left:10px}
 .evs.xt b{font-weight:600}
 .evs.xt .xc{color:var(--mute);font-size:16px;text-align:right}
 .cell .e.ext{border-left:2px solid var(--line2x);padding-left:4px}
