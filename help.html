@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Help · Hebrew Calendar</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=40"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=40">
-<link rel="stylesheet" href="cal.css?v=40"><script>document.documentElement.classList.add('wait')</script></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=43"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=43">
+<link rel="stylesheet" href="cal.css?v=43"><script>document.documentElement.classList.add('wait')</script></head>
 <body class="helppage">
-<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=40" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><button id="inst" type="button" hidden>Install</button></div></header>
+<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=43" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><button id="inst" type="button" hidden>Install</button></div></header>
 <p id="instnote" hidden>To install, open the Hebrew Calendar folder and double-click <b>Start Hebrew Calendar.cmd</b>. The calendar then opens in the browser from this computer, and this button installs it.</p>
 <main class="help">
 <h1>Using the Hebrew Calendar</h1>
@@ -101,14 +101,14 @@
 <table class="ex">
 <thead><tr><th>Time</th><th>When it is given</th></tr></thead>
 <tbody>
-<tr><td>Candle lighting</td><td>on Friday and on the eve of a festival: 18 minutes before sunset (40 in Jerusalem, 30 in Haifa)</td></tr>
+<tr><td>Candle lighting</td><td>on Friday and on the eve of a festival: 18 minutes before sunset; in Israel 20 (40 in Jerusalem, 30 in Haifa)</td></tr>
 <tr><td>Candle lighting (after nightfall)</td><td>on the second evening of a festival, and on a festival that begins as Shabbat ends</td></tr>
 <tr><td>Shabbat ends (Havdalah)</td><td>on Saturday evening, at nightfall</td></tr>
 <tr><td>Festival ends</td><td>at nightfall on the last day of a festival</td></tr>
-<tr><td>Fast begins, fast ends</td><td>Tisha B’Av begins at sunset; every fast ends at nightfall</td></tr>
+<tr><td>Fast begins, fast ends</td><td>a minor fast begins at dawn, when the sun is 16.1° below the horizon, and ends when it is 7.083° below, or in Israel 15 minutes after sunset (no end is given when the fast falls on a Friday, since Shabbat follows, nor for the Fast of the Firstborn on the eve of Pesach, which runs into the festival); Tisha B’Av begins at sunset and ends when the sun is 6.45° below the horizon</td></tr>
 </tbody>
 </table>
-<p>Nightfall is the moment when the sun is 8.5° below the horizon. Candle-lighting times are rounded down to the minute, and closing times rounded up. On a weekday the panel also gives the times of the coming Shabbat, with the day’s sunset and nightfall.</p>
+<p>Nightfall is the moment when the sun is 8.5° below the horizon. The times are calculated, and rounded, as Hebcal.com calculates them: candle lighting is counted from sunset with its seconds dropped, and every other time is given to the nearest minute. On a weekday the panel also gives the times of the coming Shabbat, with the day’s sunset and nightfall.</p>
 <p class="tip">Communities differ in their customs, for example lighting 20 or 24 minutes before sunset, or ending Shabbat later. Where a local synagogue publishes its own times, those times apply.</p>
 </section>
 
@@ -135,7 +135,7 @@
 <dt>Repeating events</dt>
 <dd>An event that repeats, as in a file exported from another calendar application, is shown on each of its days for up to ten years from its first; cancelled events are left out.</dd>
 </dl>
-<p class="tip">An added calendar is kept only on this device, and does not change: to bring it up to date, or to extend it to later years, add a newly downloaded copy, which replaces it. Its entries are those of its publisher, and may differ in detail from the Hebrew Calendar’s own.</p>
+<p class="tip">An added calendar is kept only on this device, and does not change: to bring it up to date, or to extend it to later years, add a newly downloaded copy, which replaces it. Its entries are those of its publisher. The times of a Hebcal.com calendar are calculated by the same method and rules as the Hebrew Calendar’s own.</p>
 </section>
 
 <section id="install">
@@ -196,10 +196,10 @@
 <dt>The moon</dt>
 <dd>Jean Meeus, <i>Astronomical Algorithms</i>, second edition (1998).</dd>
 <dt>Sunset and nightfall</dt>
-<dd>The standard sunrise equation, accurate to about a minute.</dd>
+<dd>The NOAA solar calculation, after Jean Meeus, with the coordinates, angles and rounding used by Hebcal.com.</dd>
 </dl>
 <p>Further details appear at the foot of the <a href="index.html#credits">calendar page</a>; the version and licence are given on the <a href="about.html">About</a> page.</p>
 </section>
 </main>
-<script src="shell.js?v=40"></script>
+<script src="shell.js?v=43"></script>
 </body></html>

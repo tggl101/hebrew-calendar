@@ -35,24 +35,25 @@ try { israel = localStorage.getItem('hc-place') === 'israel'; } catch (e) {}
 let sel = todayRd, view = HC.rd2h(todayRd);
 
 // ---- Candle lighting and nightfall ----
-// [name, region, latitude, longitude, time zone, minutes before sunset for candle lighting]
+// [name, region, latitude, longitude, time zone, minutes before sunset for candle lighting];
+// the coordinates are those Hebcal.com uses (GeoNames), and the minutes Hebcal.com's: 18, in Israel 20 (Jerusalem 40, Haifa 30)
 const CITIES = [
-  ['Jerusalem', 'Israel', 31.778, 35.235, 'Asia/Jerusalem', 40], ['Tel Aviv', 'Israel', 32.085, 34.782, 'Asia/Jerusalem', 18],
-  ['Haifa', 'Israel', 32.794, 34.99, 'Asia/Jerusalem', 30], ['Beersheba', 'Israel', 31.252, 34.791, 'Asia/Jerusalem', 18],
-  ['New York', 'North America', 40.713, -74.006, 'America/New_York', 18], ['Los Angeles', 'North America', 34.052, -118.244, 'America/Los_Angeles', 18],
-  ['Chicago', 'North America', 41.878, -87.63, 'America/Chicago', 18], ['Miami', 'North America', 25.762, -80.192, 'America/New_York', 18],
-  ['Toronto', 'North America', 43.653, -79.383, 'America/Toronto', 18], ['Montreal', 'North America', 45.502, -73.567, 'America/Toronto', 18],
-  ['Mexico City', 'Latin America', 19.433, -99.133, 'America/Mexico_City', 18], ['Georgetown', 'Latin America', 6.801, -58.155, 'America/Guyana', 18],
-  ['Buenos Aires', 'Latin America', -34.604, -58.382, 'America/Argentina/Buenos_Aires', 18], ['São Paulo', 'Latin America', -23.551, -46.633, 'America/Sao_Paulo', 18],
-  ['London', 'Europe', 51.507, -0.128, 'Europe/London', 18], ['Manchester', 'Europe', 53.481, -2.243, 'Europe/London', 18],
-  ['Paris', 'Europe', 48.857, 2.352, 'Europe/Paris', 18], ['Antwerp', 'Europe', 51.219, 4.403, 'Europe/Brussels', 18],
-  ['Berlin', 'Europe', 52.52, 13.405, 'Europe/Berlin', 18], ['Rome', 'Europe', 41.903, 12.496, 'Europe/Rome', 18],
-  ['Budapest', 'Europe', 47.498, 19.04, 'Europe/Budapest', 18], ['Moscow', 'Europe', 55.756, 37.617, 'Europe/Moscow', 18],
-  ['Dubai', 'Asia', 25.205, 55.271, 'Asia/Dubai', 18], ['Mumbai', 'Asia', 19.076, 72.878, 'Asia/Kolkata', 18],
-  ['Singapore', 'Asia', 1.352, 103.82, 'Asia/Singapore', 18], ['Hong Kong', 'Asia', 22.32, 114.169, 'Asia/Hong_Kong', 18],
-  ['Tokyo', 'Asia', 35.676, 139.65, 'Asia/Tokyo', 18],
-  ['Johannesburg', 'Africa', -26.204, 28.047, 'Africa/Johannesburg', 18], ['Cape Town', 'Africa', -33.925, 18.424, 'Africa/Johannesburg', 18],
-  ['Melbourne', 'Oceania', -37.814, 144.963, 'Australia/Melbourne', 18], ['Sydney', 'Oceania', -33.869, 151.209, 'Australia/Sydney', 18]
+  ['Jerusalem', 'Israel', 31.76904, 35.21633, 'Asia/Jerusalem', 40], ['Tel Aviv', 'Israel', 32.08088, 34.78057, 'Asia/Jerusalem', 20],
+  ['Haifa', 'Israel', 32.81303, 34.99928, 'Asia/Jerusalem', 30], ['Beersheba', 'Israel', 31.25181, 34.7913, 'Asia/Jerusalem', 20],
+  ['New York', 'North America', 40.71427, -74.00597, 'America/New_York', 18], ['Los Angeles', 'North America', 34.05223, -118.24368, 'America/Los_Angeles', 18],
+  ['Chicago', 'North America', 41.85003, -87.65005, 'America/Chicago', 18], ['Miami', 'North America', 25.77427, -80.19366, 'America/New_York', 18],
+  ['Toronto', 'North America', 43.65333, -79.38389, 'America/Toronto', 18], ['Montreal', 'North America', 45.50884, -73.58781, 'America/Toronto', 18],
+  ['Mexico City', 'Latin America', 19.42847, -99.12766, 'America/Mexico_City', 18], ['Georgetown', 'Latin America', 6.80448, -58.15527, 'America/Guyana', 18],
+  ['Buenos Aires', 'Latin America', -34.61315, -58.37723, 'America/Argentina/Buenos_Aires', 18], ['São Paulo', 'Latin America', -23.5475, -46.63611, 'America/Sao_Paulo', 18],
+  ['London', 'Europe', 51.50853, -0.12574, 'Europe/London', 18], ['Manchester', 'Europe', 53.48095, -2.23743, 'Europe/London', 18],
+  ['Paris', 'Europe', 48.85341, 2.3488, 'Europe/Paris', 18], ['Antwerp', 'Europe', 51.22047, 4.40026, 'Europe/Brussels', 18],
+  ['Berlin', 'Europe', 52.52437, 13.41053, 'Europe/Berlin', 18], ['Rome', 'Europe', 41.89193, 12.51133, 'Europe/Rome', 18],
+  ['Budapest', 'Europe', 47.49835, 19.04045, 'Europe/Budapest', 18], ['Moscow', 'Europe', 55.75204, 37.61781, 'Europe/Moscow', 18],
+  ['Dubai', 'Asia', 25.07725, 55.30927, 'Asia/Dubai', 18], ['Mumbai', 'Asia', 19.07283, 72.88261, 'Asia/Kolkata', 18],
+  ['Singapore', 'Asia', 1.28967, 103.85007, 'Asia/Singapore', 18], ['Hong Kong', 'Asia', 22.27832, 114.17469, 'Asia/Hong_Kong', 18],
+  ['Tokyo', 'Asia', 35.6895, 139.69171, 'Asia/Tokyo', 18],
+  ['Johannesburg', 'Africa', -26.20227, 28.04363, 'Africa/Johannesburg', 18], ['Cape Town', 'Africa', -33.92584, 18.42322, 'Africa/Johannesburg', 18],
+  ['Melbourne', 'Oceania', -37.814, 144.96332, 'Australia/Melbourne', 18], ['Sydney', 'Oceania', -33.86785, 151.20732, 'Australia/Sydney', 18]
 ].map(([name, region, lat, lon, tz, before]) => ({name, region, lat, lon, tz, before}));
 let city = null;
 try {
@@ -69,24 +70,37 @@ function setCity(c) {
 }
 setCity(city);
 const MIN = 60000;
-// Candle lighting is rounded down to the minute and the end of Shabbat, festivals and fasts up, to stay on the safe side
+// As Hebcal.com computes them: candle lighting is sunset, its seconds dropped, less the city's minutes;
+// every other time is rounded to the nearest minute. Havdalah and the end of a festival at nightfall (8.5°);
+// a minor fast from dawn (16.1°) to 7.083°, or in Israel to 15 minutes after sunset, with no end given on a Friday
+// or for the Fast of the Firstborn on the eve of Pesach;
+// Tisha B'Av from sunset to 6.45°.
+const near = ms => ms && Math.round(ms / MIN) * MIN;
 function times(rd) {
   if (!city) return [];
   const major = r => HC.eventsOn(r, israel).some(e => e.kind === 'major');
   const w = HC.dow(rd), fri = w === 5, sat = w === 6, holy = major(rd), next = major(rd + 1);
-  const set = HC.sunDown(rd, city.lat, city.lon, 0.833), night = HC.sunDown(rd, city.lat, city.lon, 8.5);
-  const early = set && Math.floor((set - city.before * MIN) / MIN) * MIN, late = night && Math.ceil(night / MIN) * MIN;
+  const at = depth => HC.sunDown(rd, city.lat, city.lon, depth);
+  const set = at(HC.SUNSET), night = at(8.5);
+  const early = set && Math.floor(set / MIN) * MIN - city.before * MIN, late = near(night);
   const out = [];
   if (fri || (next && !holy && !sat)) out.push({en: 'Candle lighting', short: 'Candles', ms: early});
   else if (next) out.push({en: 'Candle lighting (after nightfall)', short: 'Candles', ms: late});
   if ((sat || holy) && !next && !fri) out.push({en: holy && !sat ? 'Festival ends' : 'Shabbat ends (Havdalah)', short: 'Havdalah', ms: late});
-  if (HC.eventsOn(rd + 1, israel).some(e => e.en === 'Tisha B’Av')) out.push({en: 'Fast of Tisha B’Av begins', short: 'Fast begins', ms: set && Math.floor(set / MIN) * MIN});
-  if (HC.eventsOn(rd, israel).some(e => e.kind === 'fast')) out.push({en: 'Fast ends', short: 'Fast ends', ms: late});
-  return out.map(t => ({...t, set, night}));
+  if (HC.eventsOn(rd + 1, israel).some(e => e.en === 'Tisha B’Av')) out.push({en: 'Fast of Tisha B’Av begins', short: 'Fast begins', ms: near(set)});
+  const fast = HC.eventsOn(rd, israel).find(e => e.kind === 'fast');
+  if (fast && fast.en === 'Tisha B’Av') out.push({en: 'Fast ends', short: 'Fast ends', ms: near(at(6.45))});
+  else if (fast) {
+    out.push({en: 'Fast begins', short: 'Fast begins', ms: near(HC.sunUp(rd, city.lat, city.lon, 16.1)), am: true});
+    const h = HC.rd2h(rd), firstborn14 = h.m === 1 && h.d === 14; // the Fast of the Firstborn on the eve of Pesach runs into the festival
+    if (!fri && !firstborn14) out.push({en: 'Fast ends', short: 'Fast ends', ms: israel ? set && near(set) + 15 * MIN : near(at(7.083))});
+  }
+  // a time the sun does not reach that day (far north in summer) is left out, as Hebcal.com leaves it out
+  return out.filter(t => t.ms).sort((a, b) => a.ms - b.ms).map(t => ({...t, set, night}));
 }
 const tFmt = ms => ms == null ? '—' : cityFmt.format(ms);
-// in the small day squares, without a.m. or p.m.: these are always evening times
-const tCell = ms => ms == null ? "—" : cityFmt.formatToParts(ms).filter(p => p.type !== "dayPeriod").map(p => p.value).join("").trim();
+// in the small day squares, without a.m. or p.m. for evening times; a fast that begins at dawn keeps it
+const tCell = (ms, am) => ms == null ? "—" : am ? cityFmt.format(ms) : cityFmt.formatToParts(ms).filter(p => p.type !== "dayPeriod").map(p => p.value).join("").trim();
 
 function fromHash() {
   const m = /^#(\d{4})-(\d{2})-(\d{2})$/.exec(location.hash);
@@ -120,13 +134,13 @@ function drawDay() {
   if (ch) facts.push(`<li>Chanukah lights this evening: <b>${esc(ch.en.split(' ').pop())}</b></li>`);
   let zm = '';
   if (city) {
-    const ts = times(rd), set = HC.sunDown(rd, city.lat, city.lon, 0.833), night = HC.sunDown(rd, city.lat, city.lon, 8.5);
+    const ts = times(rd), set = HC.sunDown(rd, city.lat, city.lon, HC.SUNSET), night = HC.sunDown(rd, city.lat, city.lon, 8.5);
     const rows = ts.map(t => `<li>${esc(t.en)}: <b>${esc(tFmt(t.ms))}</b></li>`);
     if (w < 5) { // Sunday to Thursday: the coming Shabbat
       const f = rd + 5 - w, cf = times(f).find(t => t.short === 'Candles'), hv = times(f + 1).find(t => t.short === 'Havdalah');
       if (cf || hv) rows.push(`<li>The coming Shabbat: ${cf ? `candle lighting on Friday at <b>${esc(tFmt(cf.ms))}</b>` : ''}${cf && hv ? '; ' : ''}${hv ? `${cf ? 'it ends' : 'ends'} on Saturday at <b>${esc(tFmt(hv.ms))}</b>` : ''}</li>`);
     }
-    rows.push(`<li class="sun">Sunset: ${esc(tFmt(set))} · Nightfall: ${esc(tFmt(night && Math.ceil(night / MIN) * MIN))}</li>`);
+    rows.push(`<li class="sun">Sunset: ${esc(tFmt(near(set)))} · Nightfall: ${esc(tFmt(near(night)))}</li>`);
     zm = `<ul class="facts zm">${rows.join('')}</ul>`;
   }
   const opts = [...new Set(CITIES.map(c => c.region))].map(r => `<optgroup label="${esc(r)}">${CITIES.filter(c => c.region === r)
@@ -162,7 +176,7 @@ function drawMonth() {
     const h = HC.rd2h(rd), g = HC.rd2g(rd), w = HC.dow(rd);
     const evs = HC.eventsOn(rd, israel).slice();
     if (w === 6) { const p = HC.parsha(rd, israel); if (p.p) evs.push({en: p.en, kind: 'par'}); }
-    for (const t of times(rd)) evs.push({en: `${t.short} ${tCell(t.ms)}`, kind: "tm"});
+    for (const t of times(rd)) evs.push({en: `${t.short} ${tCell(t.ms, t.am)}`, kind: "tm"});
     for (const x of extOn(rd)) evs.push({en: x.t != null ? `${x.s} ${minFmt(x.t).replace(/\s?[AaPp]\.?[Mm]\.?$/, '')}` : x.s, kind: 'ext'});
     const top = evs.reduce((t, e) => RANK[e.kind] > (RANK[t] ?? -1) ? e.kind : t, '');
     const ph = phases.get(rd);

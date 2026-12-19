@@ -22,7 +22,7 @@ The HTML, CSS and JavaScript written for this site (`index.html`, `help.html`, `
 |---|---|
 | The fixed Hebrew calendar (molad and rules of postponement) | The traditional calendar rules, as set out in E. M. Reingold and N. Dershowitz, *Calendrical Calculations* |
 | Phases of the moon | Jean Meeus, *Astronomical Algorithms*, 2nd ed. (1998), chapters 48 and 49 |
-| Sunset and nightfall | The standard sunrise equation |
+| Sunset, dawn and nightfall | The NOAA solar calculation (after Jean Meeus), with the coordinates, angles and rounding used by Hebcal.com |
 
 ### Fonts
 

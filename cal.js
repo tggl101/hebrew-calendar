@@ -118,6 +118,8 @@ function events(y, israel) {
   add(H(am, 14), 'Purim', 'פורים', 'minor');
   add(H(am, 15), 'Shushan Purim', 'שושן פורים', 'minor');
   // Nisan
+  // the Fast of the Firstborn: on the eve of Pesach, or on the Thursday before when that eve is Shabbat
+  add(dow(H(1, 14)) === 6 ? H(1, 12) : H(1, 14), 'Fast of the Firstborn', 'תענית בכורות', 'fast');
   add(H(1, 14), 'Erev Pesach', 'ערב פסח', 'erev');
   add(H(1, 15), 'Pesach I', 'פסח א׳', 'major', 'Pesach');
   if (!israel) add(H(1, 16), 'Pesach II', 'פסח ב׳', 'major', 'Pesach');
@@ -284,25 +286,48 @@ function moonAt(ms) {
   return {frac: (1 + cos(i)) / 2, waxing: last ? last.q < 2 : true, age: lastNew ? (ms - lastNew.ms) / DAY : 0, last, next};
 }
 // ---- The sun: the evening moment on a civil date when the sun's centre is `depth` degrees below the
-// horizon at a place (latitude north +, longitude east +). 0.833° is sunset (refraction and the sun's
-// radius); 8.5° is nightfall (tzeit hakochavim). Returns ms (UT), or null where the sun never sinks so far.
-function sunDown(rd, lat, lon, depth) {
-  const n = (rd - 719163) * 1 + 2440588 - 2451545 + 0.0008;   // days from J2000 to noon UT of the date
-  const J = n - lon / 360;
-  const M = ((357.5291 + 0.98560028 * J) % 360 + 360) % 360;
-  const C = 1.9148 * sin(M) + 0.02 * sin(2 * M) + 0.0003 * sin(3 * M);
-  const L = (M + C + 180 + 102.9372) % 360;
-  const transit = 2451545 + J + 0.0053 * sin(M) - 0.0069 * sin(2 * L);
-  const sd = sin(L) * sin(23.4397), cd = Math.sqrt(1 - sd * sd);
-  const cw = (sin(-depth) - sin(lat) * sd) / (cos(lat) * cd);
-  if (cw < -1 || cw > 1) return null;
-  return msFromJd(transit + Math.acos(cw) / rad / 360);
+// horizon at a place (latitude north +, longitude east +). SUNSET (50′: refraction 34′ and the sun's radius 16′)
+// is sunset; 8.5° is nightfall (tzeit hakochavim); 7.083° and 6.45° end fasts. Returns ms (UT), or null where
+// the sun never sinks so far. The NOAA solar calculation (after Jean Meeus), step for step as Hebcal.com's
+// NOAACalculator (from KosherJava) makes it: solar noon first, then the moment with the sun's declination and
+// the equation of time at noon, then once more with them at that moment.
+const SUNSET = 50 / 60;
+function sunAt(rd, lat, lon, depth, rising) {
+  const r = Math.PI / 180, jd = rd - 719163 + 2440587.5, lw = -lon;   // Julian day at 0h UT; longitude west +
+  const zen = (90 + depth) * r;
+  const T = j => (j - 2451545) / 36525;
+  const sun = t => {
+    let L0 = 280.46646 + t * (36000.76983 + 0.0003032 * t);
+    while (L0 > 360) L0 -= 360; while (L0 < 0) L0 += 360;
+    const M = 357.52911 + t * (35999.05029 - 0.0001537 * t);
+    const e = 0.016708634 - t * (0.000042037 + 0.0000001267 * t);
+    const C = Math.sin(M * r) * (1.914602 - t * (0.004817 + 0.000014 * t)) + Math.sin(2 * M * r) * (0.019993 - 0.000101 * t) + Math.sin(3 * M * r) * 0.000289;
+    const omega = 125.04 - 1934.136 * t, lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * r);
+    const eps = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60 + 0.00256 * Math.cos(omega * r);
+    const y = Math.tan(eps * r / 2) ** 2;
+    const eq = 4 / r * (y * Math.sin(2 * L0 * r) - 2 * e * Math.sin(M * r) + 4 * e * y * Math.sin(M * r) * Math.cos(2 * L0 * r)
+      - 0.5 * y * y * Math.sin(4 * L0 * r) - 1.25 * e * e * Math.sin(2 * M * r));
+    return {eq, dec: Math.asin(Math.sin(eps * r) * Math.sin(lambda * r))};
+  };
+  const noonEq1 = sun(T(jd + lw / 360)).eq, noon1 = 720 + 4 * lw - noonEq1;
+  const noon = 720 + 4 * lw - sun(T(jd - 0.5 + noon1 / 1440)).eq;  // as in the original, including its half day
+  let s = sun(T(jd + noon / 1440)), min = NaN;
+  for (let pass = 0; pass < 2; pass++) {
+    const h = Math.acos(Math.cos(zen) / (Math.cos(lat * r) * Math.cos(s.dec)) - Math.tan(lat * r) * Math.tan(s.dec)) / r;
+    min = 720 + 4 * (lw + (rising ? -h : h)) - s.eq;
+    if (Number.isNaN(min)) return null;
+    s = sun(T(jd + min / 1440));
+  }
+  return (jd - 2440587.5) * 86400000 + min * 60000;
 }
+const sunDown = (rd, lat, lon, depth) => sunAt(rd, lat, lon, depth, false);
+// the same in the morning: when the sun rises to `depth` degrees below the horizon (16.1° is dawn, alot hashachar)
+const sunUp = (rd, lat, lon, depth) => sunAt(rd, lat, lon, depth, true);
 
 const PHASES = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
 const BETWEEN = ['Waxing crescent', 'Waxing gibbous', 'Waning gibbous', 'Waning crescent'];
 
 return {g2rd, rd2g, dow, h2rd, rd2h, leap, monthLen, monthsOf, lastMonth, newYear, monthName, heNum, heYear, molad,
-  events, eventsOn, omer, parsha, sedrot, PARSHIYOT, phasesBetween, moonAt, PHASES, BETWEEN, DAY, sunDown};
+  events, eventsOn, omer, parsha, sedrot, PARSHIYOT, phasesBetween, moonAt, PHASES, BETWEEN, DAY, sunDown, sunUp, SUNSET};
 })();
 if (typeof module !== 'undefined') module.exports = HC;
