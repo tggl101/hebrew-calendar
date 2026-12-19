@@ -427,11 +427,16 @@ $('place').addEventListener('change', () => {
   try { localStorage.setItem('hc-place', israel ? 'israel' : 'diaspora'); } catch (e) {}
   draw();
 });
-$('grid').addEventListener('click', e => { const c = e.target.closest('[data-rd]'); if (c) select(+c.dataset.rd, true); });
+const toTop = () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+// a day chosen in the grid: bring the day panel back into view when its top has scrolled away (under the top bar)
+$('grid').addEventListener('click', e => {
+  const c = e.target.closest('[data-rd]'); if (!c) return;
+  select(+c.dataset.rd, true);
+  if ($('day').getBoundingClientRect().top < document.querySelector('.top').getBoundingClientRect().bottom) toTop();
+});
 $('fl').addEventListener('click', e => {
   const c = e.target.closest('[data-rd]'); if (!c) return;
-  select(+c.dataset.rd);
-  scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  select(+c.dataset.rd); toTop();
 });
 $('day').addEventListener('change', e => {
   if (e.target.id === 'city') {
