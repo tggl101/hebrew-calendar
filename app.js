@@ -5,7 +5,7 @@ const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'S
 const WDHE = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
 const GM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const BASEHE = {'Rosh Hashanah': 'ראש השנה', 'Sukkot': 'סוכות', 'Chanukah': 'חנוכה', 'Pesach': 'פסח', 'Shavuot': 'שבועות'};
-const RANK = {major: 6, fast: 5, modern: 4, minor: 3, cm: 2, rc: 1, erev: 0};
+const RANK = {major: 6, fast: 5, modern: 4, minor: 3, cm: 2, rc: 1, erev: 0, ext: -0.5}; // ext: entries of an added calendar, shown only where the day has nothing else
 const timeFmt = new Intl.DateTimeFormat(undefined, {hour: 'numeric', minute: '2-digit'});
 
 const localRd = d => HC.g2rd(d.getFullYear(), d.getMonth() + 1, d.getDate());
@@ -141,6 +141,7 @@ function drawDay() {
     ${evs.length ? `<ul class="evs">${evs.map(e => `<li class="${e.kind}"><span>${esc(e.en)}</span><span lang="he" dir="rtl">${esc(e.he)}</span></li>`).join('')}</ul>` : ''}
     ${facts.length ? `<ul class="facts">${facts.join('')}</ul>` : ''}
     ${zm}
+    ${extOn(rd).length ? `<ul class="facts xt" aria-label="From added calendars">${extOn(rd).map(x => `<li>${esc(x.s)}${x.t != null ? ` <b>${esc(minFmt(x.t))}</b>` : ''} <span class="xc">${esc(x.cal)}</span></li>`).join('')}</ul>` : ''}
     <p class="note">The Hebrew date begins at sunset: from the evening of ${esc(gShort(rd))} it is ${esc(hEn(rd + 1))}.${city ? ` Times are given for ${esc(city.name)}, in local time; candles are lit ${city.before} minutes before sunset.` : ''}</p>
     <div class="go"><label for="gd">Civil date</label><input type="date" id="gd" value="${iso(rd)}">
     <label for="city">Candle-lighting times for</label><select id="city"><option value="">No city selected</option>${opts}</select></div>
@@ -162,6 +163,7 @@ function drawMonth() {
     const evs = HC.eventsOn(rd, israel).slice();
     if (w === 6) { const p = HC.parsha(rd, israel); if (p.p) evs.push({en: p.en, kind: 'par'}); }
     for (const t of times(rd)) evs.push({en: `${t.short} ${tCell(t.ms)}`, kind: "tm"});
+    for (const x of extOn(rd)) evs.push({en: x.t != null ? `${x.s} ${minFmt(x.t).replace(/\s?[AaPp]\.?[Mm]\.?$/, '')}` : x.s, kind: 'ext'});
     const top = evs.reduce((t, e) => RANK[e.kind] > (RANK[t] ?? -1) ? e.kind : t, '');
     const ph = phases.get(rd);
     const cls = ['cell', w === 6 && 'shab', rd === todayRd && 'today', rd === sel && 'sel'].filter(Boolean).join(' ');
@@ -212,40 +214,131 @@ function drawBar() {
   $('place').value = israel ? 'i' : 'd';
 }
 
-// ---- Hebcal.com subscriptions: off unless the user adds them; nothing is fetched from Hebcal.com by this page ----
-let hebcal = false;
-try { hebcal = localStorage.getItem('hc-hebcal') === 'on'; } catch (e) {}
-function drawHebcal() {
-  $('hcbtn').textContent = hebcal ? 'Remove Hebcal.com calendars' : 'Add Hebcal.com calendars';
-  $('hcbtn').setAttribute('aria-expanded', hebcal);
-  $('hclist').hidden = !hebcal;
-  if (!hebcal) { $('hclist').innerHTML = ''; return; }
-  const feeds = [
-    ['jewish-holidays-all', 'Festivals, fasts and Rosh Chodesh', 'All holidays, including minor and modern Israeli days (Diaspora festival days)'],
-    ['jewish-holidays', 'Major festivals only', 'Diaspora festival days'],
-    [israel ? 'torah-readings-israel' : 'torah-readings-diaspora', 'Weekly Torah portion', israel ? 'Israel readings' : 'Diaspora readings'],
-    ['hdate-en', 'Hebrew date, daily', 'In English transliteration'],
-    ['hdate-he', 'Hebrew date, daily, in Hebrew', 'With vowel points'],
-    ['omer', 'Counting of the Omer', 'Each day of the Omer']
-  ];
-  const link = (href, text, label) => `<a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(label)}">${esc(text)}</a>`;
-  $('hclist').innerHTML = `<ul class="hcf">${feeds.map(([f, n, m]) => {
-    const https = `https://download.hebcal.com/ical/${f}.ics`, enc = encodeURIComponent(https);
-    return `<li><span><span class="n">${esc(n)}</span><span class="m">${esc(m)}</span></span><span class="ls">`
-      + link(`webcal://download.hebcal.com/ical/${f}.ics`, 'Apple', `${n}: subscribe in Apple Calendar`)
-      + link(`https://calendar.google.com/calendar/render?cid=${enc}`, 'Google', `${n}: subscribe in Google Calendar`)
-      + link(`https://outlook.live.com/calendar/addfromweb?url=${enc}&name=${encodeURIComponent(n + ' (Hebcal.com)')}`, 'Outlook', `${n}: subscribe in Outlook`)
-      + link(https, 'Download', `${n}: download the iCalendar file`) + `</span></li>`;
-  }).join('')}</ul>
-  <p class="hcnote">The subscriptions are provided by <a href="https://www.hebcal.com/ical/" target="_blank" rel="noopener">Hebcal.com</a>, which offers further calendars there, and are kept up to date by it. Hebcal.com festival calendars follow the Diaspora. A subscription is removed in the calendar application in which it was added.</p>`;
+// ---- Added calendars: .ics or .csv files the user adds (such as those of Hebcal.com), kept on this device ----
+try { localStorage.removeItem('hc-export'); localStorage.removeItem('hc-hebcal'); } catch (e) {} // settings of earlier versions
+let added = [];
+try { added = JSON.parse(localStorage.getItem('hc-files') || '[]'); } catch (e) {}
+let addedOn = new Map();
+function indexAdded() {
+  addedOn = new Map();
+  for (const c of added) for (const [d, t, s] of c.items) {
+    if (!addedOn.has(d)) addedOn.set(d, []);
+    addedOn.get(d).push({s, t, cal: c.name});
+  }
+  for (const list of addedOn.values()) list.sort((a, b) => (a.t ?? -1) - (b.t ?? -1));
 }
-$('hcbtn').addEventListener('click', () => {
-  hebcal = !hebcal;
-  try { localStorage.setItem('hc-hebcal', hebcal ? 'on' : 'off'); } catch (e) {}
-  drawHebcal();
+indexAdded();
+const extOn = rd => addedOn.get(iso(rd)) || [];
+const minFmt = t => timeFmt.format(new Date(2000, 0, 1, Math.floor(t / 60), t % 60));
+const pad = n => String(n).padStart(2, '0');
+
+// iCalendar: one entry per event, on the date and at the time written in the file (its own time zone);
+// times in UTC are shown in this device's time zone; all-day events of several days are repeated on each
+function parseIcs(text) {
+  const lines = text.replace(/\r\n?/g, '\n').replace(/\n[ \t]/g, '').split('\n');
+  const un = v => v.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
+  const items = []; let name = '', ev = null;
+  for (const line of lines) {
+    const i = line.indexOf(':'); if (i < 0) continue;
+    const key = line.slice(0, i).split(';')[0].toUpperCase(), params = line.slice(0, i), val = line.slice(i + 1);
+    if (line === 'BEGIN:VEVENT') ev = {};
+    else if (line === 'END:VEVENT') {
+      if (ev && ev.s && ev.start) {
+        const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})\d{0,2}(Z)?)?$/.exec(ev.start);
+        if (m) {
+          if (m[4] == null) {
+            let n = 1;
+            const e = ev.end && /^(\d{4})(\d{2})(\d{2})$/.exec(ev.end);
+            if (e) n = Math.min(31, Math.max(1, HC.g2rd(+e[1], +e[2], +e[3]) - HC.g2rd(+m[1], +m[2], +m[3])));
+            const rd0 = HC.g2rd(+m[1], +m[2], +m[3]);
+            for (let k = 0; k < n; k++) items.push([iso(rd0 + k), null, ev.s]);
+          } else if (m[6]) {
+            const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]));
+            items.push([`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, d.getHours() * 60 + d.getMinutes(), ev.s]);
+          } else items.push([`${m[1]}-${m[2]}-${m[3]}`, m[4] * 60 + +m[5], ev.s]);
+        }
+      }
+      ev = null;
+    } else if (ev) {
+      if (key === 'SUMMARY') ev.s = un(val);
+      else if (key === 'DTSTART') ev.start = val.trim();
+      else if (key === 'DTEND') ev.end = /VALUE=DATE(?!-)/i.test(params) || /^\d{8}$/.test(val.trim()) ? val.trim() : '';
+    } else if (key === 'X-WR-CALNAME') name = un(val);
+  }
+  return {name, items};
+}
+
+// CSV with the columns Subject, Start Date and Start Time, as Hebcal.com, Google Calendar and Outlook write them;
+// dates as month/day/year, or day/month/year where the file shows it (a day above 12, or 24-hour times)
+function parseCsv(text) {
+  const rows = []; let row = [], f = '', q = false;
+  text = text.replace(/^\ufeff/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  const cs = head.indexOf('subject'), cd = head.indexOf('start date'), ct = head.indexOf('start time');
+  if (cs < 0 || cd < 0) return {name: '', items: []};
+  const data = rows.filter(r => r[cs] && r[cd]);
+  let dmy = false;
+  for (const r of data) {
+    const p = r[cd].split(/[\/.]/).map(Number);
+    if (p[0] > 12) { dmy = true; break; } if (p[1] > 12) break;
+    if (ct >= 0 && r[ct] && !/[ap]\.?m/i.test(r[ct])) dmy = true;
+  }
+  const items = [];
+  for (const r of data) {
+    let y, mo, d;
+    const isoD = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(r[cd]);
+    if (isoD) [y, mo, d] = [+isoD[1], +isoD[2], +isoD[3]];
+    else { const p = r[cd].split(/[\/.]/).map(Number); if (p.length < 3) continue; [mo, d] = dmy ? [p[1], p[0]] : [p[0], p[1]]; y = p[2] < 100 ? 2000 + p[2] : p[2]; }
+    if (!(mo >= 1 && mo <= 12 && d >= 1 && d <= 31 && y >= 1)) continue;
+    let t = null;
+    const tm = ct >= 0 && /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])?/i.exec(r[ct].trim());
+    if (tm) { let h = +tm[1] % (tm[3] ? 12 : 24); if (tm[3] && /p/i.test(tm[3])) h += 12; t = h * 60 + +tm[2]; }
+    items.push([`${y}-${pad(mo)}-${pad(d)}`, t, r[cs].trim()]);
+  }
+  return {name: '', items};
+}
+
+function saveAdded() {
+  try { localStorage.setItem('hc-files', JSON.stringify(added)); return true; }
+  catch (e) { return false; }
+}
+function drawAdded() {
+  $('xlist').innerHTML = added.map((c, i) => `<li><span><span class="n">${esc(c.name)}</span><span class="m">${c.items.length} ${c.items.length === 1 ? 'entry' : 'entries'}${c.items.length ? `, ${esc(c.from)} to ${esc(c.to)}` : ''}</span></span><button type="button" data-i="${i}" aria-label="Remove ${esc(c.name)}">Remove</button></li>`).join('');
+  $('xlist').hidden = !added.length;
+}
+$('xadd').addEventListener('click', () => $('xfile').click());
+$('xfile').addEventListener('change', async () => {
+  const msgs = [];
+  for (const file of $('xfile').files) {
+    const text = await file.text(), csv = /\.csv$/i.test(file.name) || !/BEGIN:VCALENDAR/i.test(text);
+    const r = csv ? parseCsv(text) : parseIcs(text);
+    if (!r.items.length) { msgs.push(`${file.name} contains no entries that can be read; an iCalendar (.ics) or CSV (.csv) calendar file is required.`); continue; }
+    const ds = r.items.map(it => it[0]).sort(), g = s => { const [y, m, d] = s.split('-').map(Number); return gShort(HC.g2rd(y, m, d), true); };
+    added.push({name: r.name || file.name.replace(/\.(ics|csv)$/i, ''), items: r.items, from: g(ds[0]), to: g(ds[ds.length - 1])});
+    if (!saveAdded()) { added.pop(); msgs.push(`${file.name} is too large to be kept on this device.`); }
+  }
+  $('xfile').value = '';
+  $('xmsg').textContent = msgs.join(' ');
+  $('xmsg').hidden = !msgs.length;
+  indexAdded(); draw();
+});
+$('xlist').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  added.splice(+b.dataset.i, 1); saveAdded(); indexAdded();
+  $('xmsg').hidden = true; draw();
+  ($('xlist').querySelector('button') || $('xadd')).focus();
 });
 
-function draw() { drawBar(); drawDay(); drawMonth(); drawYear(); drawHebcal(); }
+function draw() { drawBar(); drawDay(); drawMonth(); drawYear(); drawAdded(); }
 function select(rd, keepView) {
   sel = rd;
   if (!keepView) view = HC.rd2h(rd);
