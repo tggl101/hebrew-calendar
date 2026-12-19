@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Help · Hebrew Calendar</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=38"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=38">
-<link rel="stylesheet" href="cal.css?v=38"><script>document.documentElement.classList.add('wait')</script></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=39"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=39">
+<link rel="stylesheet" href="cal.css?v=39"><script>document.documentElement.classList.add('wait')</script></head>
 <body class="helppage">
-<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=38" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><button id="inst" type="button" hidden>Install</button></div></header>
+<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=39" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><button id="inst" type="button" hidden>Install</button></div></header>
 <p id="instnote" hidden>To install, open the Hebrew Calendar folder and double-click <b>Start Hebrew Calendar.cmd</b>. The calendar then opens in the browser from this computer, and this button installs it.</p>
 <main class="help">
 <h1>Using the Hebrew Calendar</h1>
@@ -59,6 +59,8 @@
 <dd>The Torah portion of the week, the count of the Omer between Pesach and Shavuot, and the number of Chanukah candles to be lit in the evening.</dd>
 <dt>The evening</dt>
 <dd>A Hebrew date begins at sunset on the evening before the civil date. The panel therefore states the Hebrew date that begins on the evening of the selected day.</dd>
+<dt>Added calendars</dt>
+<dd>The entries of any <a href="#added">added calendar</a> for the day, with their times and the name of their calendar.</dd>
 </dl>
 </section>
 
@@ -70,7 +72,8 @@
 <li><b>Candle-lighting and closing times</b> appear in blue once a city has been chosen.</li>
 <li><b>A small moon</b> marks the day of each new moon, first quarter, full moon and last quarter.</li>
 <li>Today is outlined in blue; the selected day is shaded blue.</li>
-<li>On a phone the squares are too narrow for names, so a dot marks each day that has an occasion; selecting the day shows it in full.</li>
+<li><b>Entries of an <a href="#added">added calendar</a></b> are marked by a grey line at their left.</li>
+<li>On a phone the squares are too narrow for names, so a dot marks each day that has an occasion, and a hollow dot a day whose only entries come from an added calendar; selecting the day shows them in full.</li>
 </ul>
 <p>Above the grid appear the civil months that the Hebrew month spans, its length (29 or 30 days), and the time of its molad.</p>
 </section>
@@ -124,13 +127,15 @@
 <p>The Hebrew Calendar can show, beside its own, the entries of a calendar file, as a calendar application does. Hebcal.com, for example, offers the Jewish holidays, the weekly Torah portion, the Hebrew dates and candle-lighting times for many places as files to download, in the iCalendar (.ics) or CSV (.csv) format. Whether to add such a calendar, and whether to remove it, is the user’s choice; without one, the Hebrew Calendar is unchanged.</p>
 <dl>
 <dt>Adding a calendar</dt>
-<dd>Download the file, then select <b>Add calendar file</b> in the section <b>Added calendars</b>, below the year’s festivals, and choose it. Its entries appear in the month, marked by a line at their left, and in the day panel, below the calendar’s own, with the name of the calendar. Several calendars may be added.</dd>
+<dd>Download the file, then select <b>Add calendar file</b> in the section <b>Added calendars</b>, below the year’s festivals, and choose it. Its entries appear in the month, marked by a line at their left, and in the day panel, below the calendar’s own, with the name of the calendar. Several calendars may be added; a calendar of the same name as one already added, such as a newer download of it, replaces the earlier one.</dd>
 <dt>Removing a calendar</dt>
 <dd>Select <b>Remove</b> beside its name. Its entries disappear at once.</dd>
 <dt>Times</dt>
 <dd>Times are shown as they are written in the file, for the place for which it was made, or in this device’s time zone where the file gives them in universal time.</dd>
+<dt>Repeating events</dt>
+<dd>An event that repeats, as in a file exported from another calendar application, is shown on each of its days for up to ten years from its first; cancelled events are left out.</dd>
 </dl>
-<p class="tip">An added calendar is kept only on this device, and does not change: to bring it up to date, or to extend it to later years, remove it and add a newly downloaded file. Its entries are those of its publisher, and may differ in detail from the Hebrew Calendar’s own.</p>
+<p class="tip">An added calendar is kept only on this device, and does not change: to bring it up to date, or to extend it to later years, add a newly downloaded copy, which replaces it. Its entries are those of its publisher, and may differ in detail from the Hebrew Calendar’s own.</p>
 </section>
 
 <section id="install">
@@ -196,5 +201,5 @@
 <p>Further details appear at the foot of the <a href="index.html#credits">calendar page</a>; the version and licence are given on the <a href="about.html">About</a> page.</p>
 </section>
 </main>
-<script src="shell.js?v=38"></script>
+<script src="shell.js?v=39"></script>
 </body></html>

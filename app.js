@@ -141,7 +141,7 @@ function drawDay() {
     ${evs.length ? `<ul class="evs">${evs.map(e => `<li class="${e.kind}"><span>${esc(e.en)}</span><span lang="he" dir="rtl">${esc(e.he)}</span></li>`).join('')}</ul>` : ''}
     ${facts.length ? `<ul class="facts">${facts.join('')}</ul>` : ''}
     ${zm}
-    ${extOn(rd).length ? `<ul class="facts xt" aria-label="From added calendars">${extOn(rd).map(x => `<li>${esc(x.s)}${x.t != null ? ` <b>${esc(minFmt(x.t))}</b>` : ''} <span class="xc">${esc(x.cal)}</span></li>`).join('')}</ul>` : ''}
+    ${extOn(rd).length ? `<ul class="facts xt" aria-label="From added calendars">${extOn(rd).map(x => `<li><bdi>${esc(x.s)}</bdi>${x.t != null ? ` <b>${esc(minFmt(x.t))}</b>` : ''} <span class="xc"><bdi>${esc(x.cal)}</bdi></span></li>`).join('')}</ul>` : ''}
     <p class="note">The Hebrew date begins at sunset: from the evening of ${esc(gShort(rd))} it is ${esc(hEn(rd + 1))}.${city ? ` Times are given for ${esc(city.name)}, in local time; candles are lit ${city.before} minutes before sunset.` : ''}</p>
     <div class="go"><label for="gd">Civil date</label><input type="date" id="gd" value="${iso(rd)}">
     <label for="city">Candle-lighting times for</label><select id="city"><option value="">No city selected</option>${opts}</select></div>
@@ -233,36 +233,71 @@ const minFmt = t => timeFmt.format(new Date(2000, 0, 1, Math.floor(t / 60), t % 
 const pad = n => String(n).padStart(2, '0');
 
 // iCalendar: one entry per event, on the date and at the time written in the file (its own time zone);
-// times in UTC are shown in this device's time zone; all-day events of several days are repeated on each
+// times in UTC are shown in this device's time zone; all-day events of several days are repeated on each;
+// repeating events (RRULE) are expanded for up to ten years, without the dates in EXDATE; cancelled events are left out
+const RR_YEARS = 10, RR_MAX = 3660;
+const DAYS2 = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+function expandRule(rule, rd0, until0) {
+  const p = Object.fromEntries(rule.split(';').map(kv => kv.split('=')).map(([k, v]) => [k.toUpperCase(), v || '']));
+  const freq = p.FREQ, step = Math.max(1, +p.INTERVAL || 1), count = +p.COUNT || Infinity;
+  const um = /^(\d{4})(\d{2})(\d{2})/.exec(p.UNTIL || ''), until = Math.min(until0, um ? HC.g2rd(+um[1], +um[2], +um[3]) : Infinity);
+  const byday = p.BYDAY ? p.BYDAY.split(',').map(d => DAYS2.indexOf(d.slice(-2).toUpperCase())).filter(d => d >= 0) : null;
+  const g0 = HC.rd2g(rd0), out = [];
+  const push = rd => { if (rd >= rd0 && rd <= until && out.length < count && out.length < RR_MAX) out.push(rd); };
+  if (freq === 'DAILY') for (let rd = rd0; rd <= until && out.length < Math.min(count, RR_MAX); rd += step) push(rd);
+  else if (freq === 'WEEKLY') {
+    const days = byday && byday.length ? byday : [HC.dow(rd0)], wk0 = rd0 - HC.dow(rd0);
+    for (let wk = wk0; wk <= until && out.length < Math.min(count, RR_MAX); wk += 7 * step) for (const d of days.slice().sort()) push(wk + d);
+  } else if (freq === 'MONTHLY' || freq === 'YEARLY') {
+    // the same day of the month (or of the year); months without that day are passed over, as the standard requires
+    for (let k = 0; out.length < Math.min(count, RR_MAX); k += step) {
+      const mm = freq === 'MONTHLY' ? g0.m - 1 + k : g0.m - 1, y = g0.y + (freq === 'YEARLY' ? k : Math.floor(mm / 12)), m = mm % 12 + 1;
+      const first = HC.g2rd(y, m, 1); if (first > until) break;
+      const rd = first + g0.d - 1;
+      if (HC.rd2g(rd).m === m) push(rd);
+    }
+  } else push(rd0);
+  return out;
+}
 function parseIcs(text) {
-  const lines = text.replace(/\r\n?/g, '\n').replace(/\n[ \t]/g, '').split('\n');
+  const lines = text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').replace(/\n[ \t]/g, '').split('\n');
   const un = v => v.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
-  const items = []; let name = '', ev = null;
-  for (const line of lines) {
+  const items = []; let name = '', ev = null, depth = 0;
+  const ymdOf = v => /^(\d{4})(\d{2})(\d{2})/.exec(v);
+  for (const raw of lines) {
+    const line = raw.trim(), up = line.toUpperCase();
+    if (up === 'BEGIN:VEVENT') { ev = {ex: new Set()}; depth = 0; continue; }
+    if (ev && up.startsWith('BEGIN:')) { depth++; continue; } // a reminder (VALARM) inside the event: its lines are not the event's
+    if (ev && depth && up.startsWith('END:')) { depth--; continue; }
+    if (ev && depth) continue;
     const i = line.indexOf(':'); if (i < 0) continue;
-    const key = line.slice(0, i).split(';')[0].toUpperCase(), params = line.slice(0, i), val = line.slice(i + 1);
-    if (line === 'BEGIN:VEVENT') ev = {};
-    else if (line === 'END:VEVENT') {
-      if (ev && ev.s && ev.start) {
-        const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})\d{0,2}(Z)?)?$/.exec(ev.start);
-        if (m) {
+    const params = line.slice(0, i), key = params.split(';')[0].toUpperCase(), val = line.slice(i + 1).trim();
+    if (up === 'END:VEVENT') {
+      const m = ev && ev.s && !ev.cancelled && ev.start && /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})\d{0,2}(Z)?)?$/.exec(ev.start);
+      if (m) {
+        const rd0 = HC.g2rd(+m[1], +m[2], +m[3]);
+        const starts = ev.rule ? expandRule(ev.rule, rd0, rd0 + Math.round(RR_YEARS * 365.25)) : [rd0];
+        for (const rd of starts) {
+          if (ev.ex.has(iso(rd))) continue;
           if (m[4] == null) {
             let n = 1;
-            const e = ev.end && /^(\d{4})(\d{2})(\d{2})$/.exec(ev.end);
-            if (e) n = Math.min(31, Math.max(1, HC.g2rd(+e[1], +e[2], +e[3]) - HC.g2rd(+m[1], +m[2], +m[3])));
-            const rd0 = HC.g2rd(+m[1], +m[2], +m[3]);
-            for (let k = 0; k < n; k++) items.push([iso(rd0 + k), null, ev.s]);
+            const e = ev.end && ymdOf(ev.end);
+            if (e) n = Math.min(31, Math.max(1, HC.g2rd(+e[1], +e[2], +e[3]) - rd0));
+            for (let k = 0; k < n; k++) items.push([iso(rd + k), null, ev.s]);
           } else if (m[6]) {
-            const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]));
+            const g = HC.rd2g(rd), d = new Date(Date.UTC(g.y, g.m - 1, g.d, +m[4], +m[5]));
             items.push([`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, d.getHours() * 60 + d.getMinutes(), ev.s]);
-          } else items.push([`${m[1]}-${m[2]}-${m[3]}`, m[4] * 60 + +m[5], ev.s]);
+          } else items.push([iso(rd), m[4] * 60 + +m[5], ev.s]);
         }
       }
       ev = null;
     } else if (ev) {
       if (key === 'SUMMARY') ev.s = un(val);
-      else if (key === 'DTSTART') ev.start = val.trim();
-      else if (key === 'DTEND') ev.end = /VALUE=DATE(?!-)/i.test(params) || /^\d{8}$/.test(val.trim()) ? val.trim() : '';
+      else if (key === 'DTSTART') ev.start = val;
+      else if (key === 'DTEND') ev.end = /^\d{8}$/.test(val) ? val : '';
+      else if (key === 'RRULE') ev.rule = val;
+      else if (key === 'EXDATE') for (const v of val.split(',')) { const x = ymdOf(v); if (x) ev.ex.add(`${x[1]}-${x[2]}-${x[3]}`); }
+      else if (key === 'STATUS') ev.cancelled = val.toUpperCase() === 'CANCELLED';
     } else if (key === 'X-WR-CALNAME') name = un(val);
   }
   return {name, items};
@@ -286,12 +321,14 @@ function parseCsv(text) {
   const cs = head.indexOf('subject'), cd = head.indexOf('start date'), ct = head.indexOf('start time');
   if (cs < 0 || cd < 0) return {name: '', items: []};
   const data = rows.filter(r => r[cs] && r[cd]);
-  let dmy = false;
+  // a day above 12 settles the order; failing that, 24-hour times point to day/month/year
+  let dmy = null;
   for (const r of data) {
     const p = r[cd].split(/[\/.]/).map(Number);
-    if (p[0] > 12) { dmy = true; break; } if (p[1] > 12) break;
-    if (ct >= 0 && r[ct] && !/[ap]\.?m/i.test(r[ct])) dmy = true;
+    if (p[0] > 12) { dmy = true; break; }
+    if (p[1] > 12) { dmy = false; break; }
   }
+  if (dmy === null) dmy = ct >= 0 && data.some(r => /^\d{1,2}:\d{2}/.test(r[ct].trim())) && !data.some(r => /[ap]\.?m/i.test(r[ct] || ''));
   const items = [];
   for (const r of data) {
     let y, mo, d;
@@ -312,7 +349,7 @@ function saveAdded() {
   catch (e) { return false; }
 }
 function drawAdded() {
-  $('xlist').innerHTML = added.map((c, i) => `<li><span><span class="n">${esc(c.name)}</span><span class="m">${c.items.length} ${c.items.length === 1 ? 'entry' : 'entries'}${c.items.length ? `, ${esc(c.from)} to ${esc(c.to)}` : ''}</span></span><button type="button" data-i="${i}" aria-label="Remove ${esc(c.name)}">Remove</button></li>`).join('');
+  $('xlist').innerHTML = added.map((c, i) => `<li><span><span class="n"><bdi>${esc(c.name)}</bdi></span><span class="m">${c.items.length} ${c.items.length === 1 ? 'entry' : 'entries'}${c.items.length ? `, ${esc(c.from)} to ${esc(c.to)}` : ''}</span></span><button type="button" data-i="${i}" aria-label="Remove ${esc(c.name)}">Remove</button></li>`).join('');
   $('xlist').hidden = !added.length;
 }
 $('xadd').addEventListener('click', () => $('xfile').click());
@@ -323,8 +360,11 @@ $('xfile').addEventListener('change', async () => {
     const r = csv ? parseCsv(text) : parseIcs(text);
     if (!r.items.length) { msgs.push(`${file.name} contains no entries that can be read; an iCalendar (.ics) or CSV (.csv) calendar file is required.`); continue; }
     const ds = r.items.map(it => it[0]).sort(), g = s => { const [y, m, d] = s.split('-').map(Number); return gShort(HC.g2rd(y, m, d), true); };
-    added.push({name: r.name || file.name.replace(/\.(ics|csv)$/i, ''), items: r.items, from: g(ds[0]), to: g(ds[ds.length - 1])});
-    if (!saveAdded()) { added.pop(); msgs.push(`${file.name} is too large to be kept on this device.`); }
+    // a calendar of the same name, such as a newer download of it, replaces the earlier one
+    const entry = {name: r.name || file.name.replace(/\.(ics|csv)$/i, ''), items: r.items, from: g(ds[0]), to: g(ds[ds.length - 1])};
+    const at = added.findIndex(c => c.name === entry.name), prev = added[at];
+    if (at >= 0) added[at] = entry; else added.push(entry);
+    if (!saveAdded()) { if (at >= 0) added[at] = prev; else added.pop(); msgs.push(`${file.name} is too large to be kept on this device.`); }
   }
   $('xfile').value = '';
   $('xmsg').textContent = msgs.join(' ');
