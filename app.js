@@ -155,7 +155,7 @@ function drawDay() {
     ${evs.length ? `<ul class="evs">${evs.map(e => `<li class="${e.kind}"><span>${esc(e.en)}</span><span lang="he" dir="rtl">${esc(e.he)}</span></li>`).join('')}</ul>` : ''}
     ${facts.length ? `<ul class="facts">${facts.join('')}</ul>` : ''}
     ${zm}
-    ${extOn(rd).length ? `<ul class="facts xt" aria-label="From added calendars">${extOn(rd).map(x => `<li><bdi>${esc(x.s)}</bdi>${x.t != null ? ` <b>${esc(minFmt(x.t))}</b>` : ''} <span class="xc"><bdi>${esc(x.cal)}</bdi></span></li>`).join('')}</ul>` : ''}
+    ${extOn(rd).length ? `<ul class="evs xt" aria-label="From added calendars">${extOn(rd).map(x => `<li><span><bdi>${esc(x.s)}</bdi>${x.t != null ? ` <b>${esc(minFmt(x.t))}</b>` : ''}</span><span class="xc"><bdi>${esc(x.cal)}</bdi></span></li>`).join('')}</ul>` : ''}
     <p class="note">The Hebrew date begins at sunset: from the evening of ${esc(gShort(rd))} it is ${esc(hEn(rd + 1))}.${city ? ` Times are given for ${esc(city.name)}, in local time; candles are lit ${city.before} minutes before sunset.` : ''}</p>
     <div class="go"><label for="gd">Civil date</label><input type="date" id="gd" value="${iso(rd)}">
     <label for="city">Candle-lighting times for</label><select id="city"><option value="">No city selected</option>${opts}</select></div>

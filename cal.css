@@ -119,8 +119,9 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 html :is(#xadd,.xlist button):hover{background:var(--ink);color:var(--bg);border-color:transparent;opacity:.85}
 html :is(#xadd,.xlist button):active{background:light-dark(#000000,#cfcfcf);border-color:transparent;opacity:1;transform:translateY(1px);box-shadow:none}
 .xmsg{margin:0 0 14px;color:var(--err)}
-.facts.xt{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.facts.xt .xc{color:var(--mute);font-size:16px}
+.evs.xt{margin-top:14px}
+.evs.xt b{font-weight:600}
+.evs.xt .xc{color:var(--mute);font-size:16px;text-align:right}
 .cell .e.ext{border-left:2px solid var(--line2x);padding-left:4px}
 
 @media(max-width:820px){.day{grid-template-columns:minmax(0,1fr);justify-items:stretch}.moon{flex-direction:row;text-align:left;justify-content:flex-start}.moon svg{width:96px}.hdate{font-size:34px}}
