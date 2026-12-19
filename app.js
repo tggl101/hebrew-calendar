@@ -70,7 +70,7 @@ function setCity(c) {
 }
 setCity(city);
 const MIN = 60000;
-// As Hebcal.com computes them: candle lighting is sunset, its seconds dropped, less the city's minutes;
+// As Hebcal.com computes them (rules from @hebcal/core, https://github.com/hebcal/hebcal-es6, GNU GPL 2.0 or later): candle lighting is sunset, its seconds dropped, less the city's minutes;
 // every other time is rounded to the nearest minute. Havdalah and the end of a festival at nightfall (8.5°);
 // a minor fast from dawn (16.1°) to 7.083°, or in Israel to 15 minutes after sunset, with no end given on a Friday
 // or for the Fast of the Firstborn on the eve of Pesach;

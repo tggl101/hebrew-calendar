@@ -290,7 +290,9 @@ function moonAt(ms) {
 // is sunset; 8.5° is nightfall (tzeit hakochavim); 7.083° and 6.45° end fasts. Returns ms (UT), or null where
 // the sun never sinks so far. The NOAA solar calculation (after Jean Meeus), step for step as Hebcal.com's
 // NOAACalculator (from KosherJava) makes it: solar noon first, then the moment with the sun's declination and
-// the equation of time at noon, then once more with them at that moment.
+// the equation of time at noon, then once more with them at that moment. Ported from @hebcal/noaa
+// (https://github.com/hebcal/noaa, GNU LGPL 2.1), itself derived from the KosherJava zmanim library by
+// Eliyahu Hershfeld (https://github.com/KosherJava/zmanim), with thanks.
 const SUNSET = 50 / 60;
 function sunAt(rd, lat, lon, depth, rising) {
   const r = Math.PI / 180, jd = rd - 719163 + 2440587.5, lw = -lon;   // Julian day at 0h UT; longitude west +

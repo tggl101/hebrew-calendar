@@ -24,6 +24,14 @@ The HTML, CSS and JavaScript written for this site (`index.html`, `help.html`, `
 | Phases of the moon | Jean Meeus, *Astronomical Algorithms*, 2nd ed. (1998), chapters 48 and 49 |
 | Sunset, dawn and nightfall | The NOAA solar calculation (after Jean Meeus), with the coordinates, angles and rounding used by Hebcal.com |
 
+### Code and data from others
+
+| Used for | Source | Licence |
+|---|---|---|
+| Sunset, dawn and nightfall (`sunAt` in `cal.js`), ported step for step | [@hebcal/noaa](https://github.com/hebcal/noaa), Hebcal, derived from the [KosherJava zmanim library](https://github.com/KosherJava/zmanim) by Eliyahu Hershfeld | GNU LGPL 2.1 |
+| Rules for candle lighting, Havdalah and fasts (`times` in `app.js`) | [@hebcal/core](https://github.com/hebcal/hebcal-es6), Hebcal | GNU GPL 2.0 or later |
+| Coordinates of the cities | [GeoNames](https://www.geonames.org/), as used by Hebcal.com | CC BY 4.0 |
+
 ### Fonts
 
 See [fonts/LICENSES.txt](fonts/LICENSES.txt).
@@ -36,4 +44,4 @@ See [fonts/LICENSES.txt](fonts/LICENSES.txt).
 
 ## Thanks
 
-The STIX Fonts Project, the Frank Ruhl Libre Project Authors, Ben Denckla and Yoram Gnat.
+The STIX Fonts Project, the Frank Ruhl Libre Project Authors, Ben Denckla and Yoram Gnat; Hebcal.com (Michael J. Radwin and contributors), Eliyahu Hershfeld and KosherJava, and GeoNames.

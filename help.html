@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Help · Hebrew Calendar</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=43"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=43">
-<link rel="stylesheet" href="cal.css?v=43"><script>document.documentElement.classList.add('wait')</script></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=44"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=44">
+<link rel="stylesheet" href="cal.css?v=44"><script>document.documentElement.classList.add('wait')</script></head>
 <body class="helppage">
-<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=43" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><button id="inst" type="button" hidden>Install</button></div></header>
+<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=44" alt="" width="40" height="40">Hebrew Calendar</a><div class="nav"><a class="btn" href="index.html">Calendar</a><button id="inst" type="button" hidden>Install</button></div></header>
 <p id="instnote" hidden>To install, open the Hebrew Calendar folder and double-click <b>Start Hebrew Calendar.cmd</b>. The calendar then opens in the browser from this computer, and this button installs it.</p>
 <main class="help">
 <h1>Using the Hebrew Calendar</h1>
@@ -32,7 +32,7 @@
 <a href="#install">Installation and offline use</a>
 <a href="#keys">Keyboard</a>
 <a href="#faq">Frequently asked questions</a>
-<a href="#sources">Sources</a>
+<a href="#sources">Sources and acknowledgements</a>
 </nav>
 
 <section id="nav">
@@ -189,7 +189,7 @@
 </section>
 
 <section id="sources">
-<h2>Sources</h2>
+<h2>Sources and acknowledgements</h2>
 <dl>
 <dt>The calendar</dt>
 <dd>The fixed Hebrew calendar: the molad and the four rules of postponement, with the rules by which certain fasts and the Israeli days of remembrance are moved away from Shabbat.</dd>
@@ -197,9 +197,11 @@
 <dd>Jean Meeus, <i>Astronomical Algorithms</i>, second edition (1998).</dd>
 <dt>Sunset and nightfall</dt>
 <dd>The NOAA solar calculation, after Jean Meeus, with the coordinates, angles and rounding used by Hebcal.com.</dd>
+<dt>Acknowledgements</dt>
+<dd>The calculation of sunset, dawn and nightfall, and the rules for candle lighting and fasts, follow the published code of Hebcal.com: @hebcal/core (GNU GPL, version 2 or later) and @hebcal/noaa (GNU LGPL, version 2.1), the latter derived from the KosherJava zmanim library of Eliyahu Hershfeld. The coordinates of the cities are those of GeoNames (CC BY 4.0). With thanks to all of them.</dd>
 </dl>
 <p>Further details appear at the foot of the <a href="index.html#credits">calendar page</a>; the version and licence are given on the <a href="about.html">About</a> page.</p>
 </section>
 </main>
-<script src="shell.js?v=43"></script>
+<script src="shell.js?v=44"></script>
 </body></html>
