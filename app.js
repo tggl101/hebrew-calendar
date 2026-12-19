@@ -212,7 +212,40 @@ function drawBar() {
   $('place').value = israel ? 'i' : 'd';
 }
 
-function draw() { drawBar(); drawDay(); drawMonth(); drawYear(); }
+// ---- Hebcal.com subscriptions: off unless the user adds them; nothing is fetched from Hebcal.com by this page ----
+let hebcal = false;
+try { hebcal = localStorage.getItem('hc-hebcal') === 'on'; } catch (e) {}
+function drawHebcal() {
+  $('hcbtn').textContent = hebcal ? 'Remove Hebcal.com calendars' : 'Add Hebcal.com calendars';
+  $('hcbtn').setAttribute('aria-expanded', hebcal);
+  $('hclist').hidden = !hebcal;
+  if (!hebcal) { $('hclist').innerHTML = ''; return; }
+  const feeds = [
+    ['jewish-holidays-all', 'Festivals, fasts and Rosh Chodesh', 'All holidays, including minor and modern Israeli days (Diaspora festival days)'],
+    ['jewish-holidays', 'Major festivals only', 'Diaspora festival days'],
+    [israel ? 'torah-readings-israel' : 'torah-readings-diaspora', 'Weekly Torah portion', israel ? 'Israel readings' : 'Diaspora readings'],
+    ['hdate-en', 'Hebrew date, daily', 'In English transliteration'],
+    ['hdate-he', 'Hebrew date, daily, in Hebrew', 'With vowel points'],
+    ['omer', 'Counting of the Omer', 'Each day of the Omer']
+  ];
+  const link = (href, text, label) => `<a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(label)}">${esc(text)}</a>`;
+  $('hclist').innerHTML = `<ul class="hcf">${feeds.map(([f, n, m]) => {
+    const https = `https://download.hebcal.com/ical/${f}.ics`, enc = encodeURIComponent(https);
+    return `<li><span><span class="n">${esc(n)}</span><span class="m">${esc(m)}</span></span><span class="ls">`
+      + link(`webcal://download.hebcal.com/ical/${f}.ics`, 'Apple', `${n}: subscribe in Apple Calendar`)
+      + link(`https://calendar.google.com/calendar/render?cid=${enc}`, 'Google', `${n}: subscribe in Google Calendar`)
+      + link(`https://outlook.live.com/calendar/addfromweb?url=${enc}&name=${encodeURIComponent(n + ' (Hebcal.com)')}`, 'Outlook', `${n}: subscribe in Outlook`)
+      + link(https, 'Download', `${n}: download the iCalendar file`) + `</span></li>`;
+  }).join('')}</ul>
+  <p class="hcnote">The subscriptions are provided by <a href="https://www.hebcal.com/ical/" target="_blank" rel="noopener">Hebcal.com</a>, which offers further calendars there, and are kept up to date by it. Hebcal.com festival calendars follow the Diaspora. A subscription is removed in the calendar application in which it was added.</p>`;
+}
+$('hcbtn').addEventListener('click', () => {
+  hebcal = !hebcal;
+  try { localStorage.setItem('hc-hebcal', hebcal ? 'on' : 'off'); } catch (e) {}
+  drawHebcal();
+});
+
+function draw() { drawBar(); drawDay(); drawMonth(); drawYear(); drawHebcal(); }
 function select(rd, keepView) {
   sel = rd;
   if (!keepView) view = HC.rd2h(rd);
