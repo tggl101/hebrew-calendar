@@ -15,6 +15,7 @@ those downloaded from Hebcal.com, can be added and removed; they are kept only o
 The HTML, CSS and JavaScript written for this site (`index.html`, `help.html`, `about.html`,
 `cal.css`, `cal.js`, `app.js`, `shell.js`, `sw.js`) are licensed under the
 **GNU General Public License, version 3** (see [LICENSE](LICENSE)).
+Copyright © 2026 Dgo Bezer.
 
 ### Methods
 
