@@ -363,7 +363,7 @@ function saveAdded() {
   catch (e) { return false; }
 }
 function drawAdded() {
-  $('xlist').innerHTML = added.map((c, i) => `<li><span><span class="n"><bdi>${esc(c.name)}</bdi></span><span class="m">${c.items.length} ${c.items.length === 1 ? 'entry' : 'entries'}${c.items.length ? `, ${esc(c.from)} to ${esc(c.to)}` : ''}</span></span><button type="button" data-i="${i}" aria-label="Remove ${esc(c.name)}">Remove</button></li>`).join('');
+  $('xlist').innerHTML = added.map((c, i) => `<li><span><span class="n"><bdi>${esc(c.name)}</bdi></span><span class="m">${c.items.length} ${c.items.length === 1 ? 'entry' : 'entries'}${!c.items.length ? '' : c.from === c.to ? `, ${esc(c.from)}` : `, ${esc(c.from)} to ${esc(c.to)}`}</span></span><button type="button" data-i="${i}" aria-label="Remove ${esc(c.name)}">Remove</button></li>`).join('');
   $('xlist').hidden = !added.length;
 }
 $('xadd').addEventListener('click', () => $('xfile').click());
