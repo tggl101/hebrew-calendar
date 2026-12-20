@@ -75,7 +75,12 @@ function heNum(n) {
   else { if (n >= 10) { s += 'יכלמנסעפצ'[Math.floor(n / 10) - 1]; n %= 10; } if (n) s += 'אבגדהוזחט'[n - 1]; }
   return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1);
 }
-const heYear = y => heNum(y % 1000);
+// The year without its thousands in the fifth millennium (5787 is תשפ״ז); in any other, the thousands come first,
+// as Hebcal.com writes them, with a single geresh (6015 is ו׳ט״ו, 4500 ד׳ת״ק, 13759 יג׳תשנ״ט); 5000 itself is ה׳
+const heYear = y => {
+  const k = Math.floor(y / 1000), th = heNum(k).replace(/[׳״]/g, '') + '׳', rest = y % 1000 ? heNum(y % 1000) : '';
+  return (k === 5 ? '' : th) + rest || th;
+};
 
 // ---- Festivals, fasts and Rosh Chodesh for one Hebrew year ----
 // kind: major (festival day, work forbidden) · cm (intermediate days) · fast · minor · modern · rc (Rosh Chodesh) · erev
@@ -286,8 +291,11 @@ function moonAt(ms) {
   return {frac: (1 + cos(i)) / 2, waxing: last ? last.q < 2 : true, age: lastNew ? (ms - lastNew.ms) / DAY : 0, last, next};
 }
 // ---- The sun: the evening moment on a civil date when the sun's centre is `depth` degrees below the
-// horizon at a place (latitude north +, longitude east +). SUNSET (50′: refraction 34′ and the sun's radius 16′)
-// is sunset; 8.5° is nightfall (tzeit hakochavim); 7.083° and 6.45° end fasts. Returns ms (UT), or null where
+// horizon at a place (latitude north +, longitude east +). SUNSET marks sunset itself: the sun's upper edge on
+// the horizon, with refraction 34′ and the sun's radius, 959.63″ at one astronomical unit and so a little larger
+// when the earth is nearer the sun (16.3′ in January, 15.7′ in July). Hebcal.com's own server calculates sunset
+// so: its times agree with these to the second, while the published @hebcal/noaa, with a fixed 16′, differs by up
+// to 4 seconds. 8.5° is nightfall (tzeit hakochavim); 7.083° and 6.45° end fasts. Returns ms (UT), or null where
 // the sun never sinks so far. The NOAA solar calculation (after Jean Meeus), step for step as Hebcal.com's
 // NOAACalculator (from KosherJava) makes it: solar noon first, then the moment with the sun's declination and
 // the equation of time at noon, then once more with them at that moment. Ported from @hebcal/noaa
@@ -296,7 +304,6 @@ function moonAt(ms) {
 const SUNSET = 50 / 60;
 function sunAt(rd, lat, lon, depth, rising) {
   const r = Math.PI / 180, jd = rd - 719163 + 2440587.5, lw = -lon;   // Julian day at 0h UT; longitude west +
-  const zen = (90 + depth) * r;
   const T = j => (j - 2451545) / 36525;
   const sun = t => {
     let L0 = 280.46646 + t * (36000.76983 + 0.0003032 * t);
@@ -309,8 +316,10 @@ function sunAt(rd, lat, lon, depth, rising) {
     const y = Math.tan(eps * r / 2) ** 2;
     const eq = 4 / r * (y * Math.sin(2 * L0 * r) - 2 * e * Math.sin(M * r) + 4 * e * y * Math.sin(M * r) * Math.cos(2 * L0 * r)
       - 0.5 * y * y * Math.sin(4 * L0 * r) - 1.25 * e * e * Math.sin(2 * M * r));
-    return {eq, dec: Math.asin(Math.sin(eps * r) * Math.sin(lambda * r))};
+    const R = 1.000001018 * (1 - e * e) / (1 + e * Math.cos((M + C) * r));  // distance from the sun, in AU
+    return {eq, dec: Math.asin(Math.sin(eps * r) * Math.sin(lambda * r)), R};
   };
+  const zen = (90 + (depth === SUNSET ? 34 / 60 + 959.63 / 3600 / sun(T(jd + 0.5)).R : depth)) * r;
   const noonEq1 = sun(T(jd + lw / 360)).eq, noon1 = 720 + 4 * lw - noonEq1;
   const noon = 720 + 4 * lw - sun(T(jd - 0.5 + noon1 / 1440)).eq;  // as in the original, including its half day
   let s = sun(T(jd + noon / 1440)), min = NaN;

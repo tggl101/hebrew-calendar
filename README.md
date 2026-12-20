@@ -29,7 +29,7 @@ Copyright © 2026 Dgo Bezer.
 
 | Used for | Source | Licence |
 |---|---|---|
-| Sunset, dawn and nightfall (`sunAt` in `cal.js`), ported step for step | [@hebcal/noaa](https://github.com/hebcal/noaa), Hebcal, derived from the [KosherJava zmanim library](https://github.com/KosherJava/zmanim) by Eliyahu Hershfeld | GNU LGPL 2.1 |
+| Sunset, dawn and nightfall (`sunAt` in `cal.js`), ported step for step, with the sun's radius varying with its distance as on Hebcal.com | [@hebcal/noaa](https://github.com/hebcal/noaa), Hebcal, derived from the [KosherJava zmanim library](https://github.com/KosherJava/zmanim) by Eliyahu Hershfeld | GNU LGPL 2.1 |
 | Rules for candle lighting, Havdalah and fasts (`times` in `app.js`) | [@hebcal/core](https://github.com/hebcal/hebcal-es6), Hebcal | GNU GPL 2.0 or later |
 | Coordinates of the cities | [GeoNames](https://www.geonames.org/), as used by Hebcal.com | CC BY 4.0 |
 
