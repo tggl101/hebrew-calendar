@@ -109,7 +109,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
 .fl .modern .n{color:var(--info)}
 .src{text-align:justify;hyphens:auto;color:var(--mute);margin-top:48px}
 .added h2{font-size:30px;line-height:1.1;margin:48px 0 12px;font-weight:600}
-.xintro{margin:0 0 14px;color:var(--mute)}
+.xintro{margin:0 0 14px;color:var(--mute);text-align:justify;hyphens:auto}
 .xlist{list-style:none;margin:0 0 14px;padding:14px;display:grid;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
 .xlist li{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg)}
 .xlist .n{display:block}.xlist .m{display:block;color:var(--mute);font-size:16px}
